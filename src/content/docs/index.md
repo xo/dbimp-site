@@ -1,6 +1,6 @@
 ---
 title: dbimp, database/sql drivers for databases over HTTP
-description: Pure Go database/sql drivers for 28 databases that take queries over HTTP, plus four sister drivers. Standard library only, no cgo, with real recordings.
+description: Pure Go database/sql drivers for 28 databases that take queries over HTTP, plus five sister drivers. Standard library only, no cgo, with real recordings.
 template: splash
 ---
 
@@ -33,6 +33,6 @@ rows, err := db.QueryContext(ctx, "SELECT number FROM numbers(5)")
 
 ## Sister drivers
 
-Four more drivers follow the same conventions and live in [modules of their own](/concepts/family/).
+Five more drivers follow the same conventions and live in [modules of their own](/concepts/family/).
 
 ::drivers{group="sister"}

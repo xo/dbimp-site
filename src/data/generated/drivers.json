@@ -9038,6 +9038,209 @@
                     "reason": "The type Rows implements it."
                 }
             ]
+        },
+        {
+            "name": "duckdbwasm",
+            "database": "DuckDB, in pure Go",
+            "first": "v0.1.0",
+            "summary": "Package duckdbwasm is a database/sql driver for DuckDB that needs no cgo.",
+            "dsn": "duckdbwasm:tutorial?default_order=desc",
+            "open": "db, err := sql.Open(\"duckdbwasm\", \"\")",
+            "options": null,
+            "transactions": true,
+            "sister": true,
+            "module": "github.com/xo/duckdbwasm",
+            "moduleVersion": "v0.1.0",
+            "requirements": "The only dependency is wazero, and a browser build does not link it. You need neither zig nor a C compiler. The built module is in the repository.",
+            "sources": [
+                {
+                    "label": "README.md",
+                    "url": "https://github.com/xo/duckdbwasm/blob/v0.1.0/README.md"
+                },
+                {
+                    "label": "docs/INTERFACES.md",
+                    "url": "https://github.com/xo/duckdbwasm/blob/v0.1.0/docs/INTERFACES.md"
+                }
+            ],
+            "types": [
+                {
+                    "wire": "BOOLEAN",
+                    "kind": "",
+                    "go": "bool",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "TINYINT, SMALLINT, INTEGER, BIGINT",
+                    "kind": "",
+                    "go": "int64",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "UTINYINT, USMALLINT, UINTEGER, UBIGINT",
+                    "kind": "",
+                    "go": "uint64",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "FLOAT, DOUBLE",
+                    "kind": "",
+                    "go": "float64",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "VARCHAR",
+                    "kind": "",
+                    "go": "string",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "BLOB",
+                    "kind": "",
+                    "go": "[]byte",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "TIMESTAMP and its variants, TIMESTAMPTZ",
+                    "kind": "",
+                    "go": "time.Time in UTC, to the microsecond",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "DATE",
+                    "kind": "",
+                    "go": "time.Time at midnight UTC",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "every other type, and an infinite date or timestamp",
+                    "kind": "",
+                    "go": "string, in the form that DuckDB prints",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                },
+                {
+                    "wire": "NULL",
+                    "kind": "",
+                    "go": "nil, and never a zero value",
+                    "scan": "",
+                    "database": "",
+                    "nullable": false
+                }
+            ],
+            "interfaces": [
+                {
+                    "name": "driver.Driver",
+                    "implemented": true,
+                    "reason": "The type Driver implements it."
+                },
+                {
+                    "name": "driver.DriverContext",
+                    "implemented": true,
+                    "reason": "The type Driver implements it."
+                },
+                {
+                    "name": "driver.Connector",
+                    "implemented": true,
+                    "reason": "The type Connector implements it."
+                },
+                {
+                    "name": "io.Closer",
+                    "implemented": true,
+                    "reason": "The type Connector implements it."
+                },
+                {
+                    "name": "driver.Conn",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.ConnBeginTx",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.ConnPrepareContext",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.ExecerContext",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.QueryerContext",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.Pinger",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.Validator",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.NamedValueChecker",
+                    "implemented": true,
+                    "reason": "The type Conn implements it."
+                },
+                {
+                    "name": "driver.Stmt",
+                    "implemented": true,
+                    "reason": "The type Stmt implements it."
+                },
+                {
+                    "name": "driver.StmtExecContext",
+                    "implemented": true,
+                    "reason": "The type Stmt implements it."
+                },
+                {
+                    "name": "driver.StmtQueryContext",
+                    "implemented": true,
+                    "reason": "The type Stmt implements it."
+                },
+                {
+                    "name": "driver.Rows",
+                    "implemented": true,
+                    "reason": "The type Rows implements it."
+                },
+                {
+                    "name": "driver.RowsColumnTypeDatabaseTypeName",
+                    "implemented": true,
+                    "reason": "The type Rows implements it."
+                },
+                {
+                    "name": "driver.RowsColumnTypeScanType",
+                    "implemented": true,
+                    "reason": "The type Rows implements it."
+                },
+                {
+                    "name": "driver.RowsColumnTypeNullable",
+                    "implemented": true,
+                    "reason": "The type Rows implements it."
+                }
+            ]
         }
     ],
     "kinds": [

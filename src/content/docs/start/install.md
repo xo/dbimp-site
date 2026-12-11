@@ -35,7 +35,7 @@ The registered name is the only name. A driver has no alias. [The DSN](/concepts
 
 ## The sister drivers
 
-Four more drivers follow the same rules and live in modules of their own. Install them with their own `go get` line, which the page of each driver shows. [The dbimp family](/concepts/family/) says why they are separate.
+Five more drivers follow the same rules and live in modules of their own. Install them with their own `go get` line, which the page of each driver shows. [The dbimp family](/concepts/family/) says why they are separate.
 
 ## Next
 

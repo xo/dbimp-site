@@ -10,7 +10,7 @@ questions that the maintainers have not answered yet.
 - Concepts: the DSN, connectors, options per statement, context, rows, values,
   errors, transactions, the xo tools, dbrun and the family.
 - Drivers: one page for each of the 28 drivers of dbimp.
-- Sister drivers: oracle, cassandra, odbc and sqlite3wasm.
+- Sister drivers: oracle, cassandra, odbc, sqlite3wasm and duckdbwasm.
 - Showcase: recordings and text of real runs.
 - Project: about, release notes, for agents, edit this site, FAQ.
 

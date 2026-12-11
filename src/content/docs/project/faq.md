@@ -19,7 +19,7 @@ The module documents Go 1.27. The install page says which release this site show
 
 ## Does it use HTTP for every database?
 
-The drivers of the module do. Four sister drivers live in other modules, and some of them use other protocols. [The dbimp family](/concepts/family/) says which.
+The drivers of the module do. Five sister drivers live in other modules, and some of them use other protocols. [The dbimp family](/concepts/family/) says which.
 
 ## Does it have a connection pool, an ORM or a query builder?
 

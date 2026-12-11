@@ -15,7 +15,7 @@ This site shows each driver with its install line, its DSN, a program that runs,
 
 ## The family
 
-Four more drivers live in separate modules and follow the same conventions. [The dbimp family](/concepts/family/) lists them.
+Five more drivers live in separate modules and follow the same conventions. [The dbimp family](/concepts/family/) lists them.
 
 ## Release notes
 

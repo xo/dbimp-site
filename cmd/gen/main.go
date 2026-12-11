@@ -5,9 +5,10 @@
 //	go run ./cmd/gen -releases  # src/data/generated/releases.json, from GitHub
 //	go run ./cmd/gen -dbmeta DIR  # src/data/generated/dbrun.json, from a checkout of dbmeta
 //
-// drivers.json also holds the four sister drivers, which are separate modules
-// that tutorials/go.mod pins: github.com/xo/oracle, cassandra, odbc and
-// sqlite3wasm. dbrun.json holds the releases that dbrun starts for each driver.
+// drivers.json also holds the five sister drivers, which are separate modules
+// that tutorials/go.mod pins: github.com/xo/oracle, cassandra, odbc,
+// sqlite3wasm and duckdbwasm. dbrun.json holds the releases that dbrun starts
+// for each driver.
 // drivers.json holds the facts about each driver: its name, its DSN, its
 // options, its types and the interfaces of database/sql that it implements.
 // They come from the Go module github.com/xo/dbimp at the version that

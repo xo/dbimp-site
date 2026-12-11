@@ -33,5 +33,6 @@ The program opens an in memory database, so it needs no server and no environmen
 - [ODBC](/sisters/odbc/): reaches an external database through a driver manager.
 - [rqlite](/drivers/rqlite/): SQLite on a server, over HTTP.
 - [libSQL and Turso](/drivers/libsql/): a fork of SQLite on a server.
+- [DuckDB in pure Go](/sisters/duckdbwasm/): the same design, for DuckDB.
 
-Next: [Oracle Database](/sisters/oracle/)
+Next: [DuckDB in pure Go](/sisters/duckdbwasm/)

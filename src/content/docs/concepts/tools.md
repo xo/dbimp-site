@@ -22,4 +22,4 @@ If a build of usql includes a dbimp driver, it connects with the same URL that `
 
 ## Next
 
-[The dbimp family](/concepts/family/) lists the four sister drivers.
+[The dbimp family](/concepts/family/) lists the five sister drivers.

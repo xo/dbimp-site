@@ -69,12 +69,20 @@ var sisters = []sisterSpec{
 		InterfacesFiles: []string{"docs/INTERFACES.md"},
 		Sources:         []string{"README.md", "docs/INTERFACES.md"},
 	},
+	{
+		Name: "duckdbwasm", Database: "DuckDB, in pure Go", Module: "github.com/xo/duckdbwasm",
+		DSNAnchor: "Each key of the query is a\nconfiguration option of DuckDB:",
+		TypesFile: "docs/INTERFACES.md", TypesHeader: "| DuckDB | Go |",
+		Wire: 0, Kind: -1, GoType: 1, Scan: -1, Nullable: -1,
+		InterfacesFiles: []string{"docs/INTERFACES.md"},
+		Sources:         []string{"README.md", "docs/INTERFACES.md"},
+	},
 }
 
 var (
 	linkRef   = regexp.MustCompile(`\[([^\]]+)\]\[[^\]]*\]`)
 	linkInl   = regexp.MustCompile(`\[([^\]]+)\]\([^)]*\)`)
-	openLine  = regexp.MustCompile(`db, err := sql\.Open\("([a-z0-9]+)", "([^"]+)"\)`)
+	openLine  = regexp.MustCompile(`db, err := sql\.Open\("([a-z0-9]+)", "([^"]*)"\)`)
 	codeBlock = regexp.MustCompile("(?s)```[a-z]*\n(.*?)```")
 )
 

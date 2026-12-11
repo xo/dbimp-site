@@ -161,7 +161,7 @@ function startMarkdown(d, where) {
     "",
     "## The DSN",
     "",
-    d.name === "sqlite3wasm"
+    d.name === "sqlite3wasm" || d.name === "duckdbwasm"
       ? "The name of the database is not a URL. The README of the driver gives this form:"
       : d.name === "odbc"
         ? "The DSN is a URL with the scheme `odbc+<driver>`, or an ODBC connection string. The README of the driver gives this example:"
@@ -186,7 +186,7 @@ function startMarkdown(d, where) {
 function tryMarkdown(d, where) {
   const info = dbrun(where).drivers[d.name];
   const out = ["## Try it with dbrun", ""];
-  if (d.name === "sqlite3wasm") {
+  if (d.name === "sqlite3wasm" || d.name === "duckdbwasm") {
     out.push(
       "This driver has no server. Every database is in memory, so you need no dbrun. Run the program of this page as it is.",
       ""
