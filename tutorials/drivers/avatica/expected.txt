@@ -1,0 +1,3 @@
+row 1
+  C1 int64 42
+  C2 string hello

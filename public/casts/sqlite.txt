@@ -1,0 +1,13 @@
+$ go run ./showcase/sqlite
+id int64 1
+title string Dune
+price float64 9.99
+note string classic
+
+id int64 2
+title string Emma
+price float64 4.5
+note <nil> <nil>
+
+rows 1000000, sum 500000500000
+$

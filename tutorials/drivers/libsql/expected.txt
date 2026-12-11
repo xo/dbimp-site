@@ -1,0 +1,5 @@
+row 1
+  answer int64 42
+  greeting string hello
+  price float64 1.5
+  absent <nil> <nil>

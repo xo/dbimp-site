@@ -1,0 +1,11 @@
+int4_value       int4                         int64                  42
+int8_value       int8                         int64                  9223372036854775807
+float_value      float8                       float64                1.5
+decimal_value    numeric                      *apd.Decimal           12345.6789
+text_value       text                         string                 text
+bool_value       bool                         bool                   true
+date_value       date                         dbimp.Date             2026-01-02
+time_value       time                         dbimp.LocalTime        03:04:05
+timestamp_value  timestamp without time zone  dbimp.LocalDateTime    2026-01-02T03:04:05
+bytes_value      bytea                        []uint8                [222 173 190 239]
+null_value       text                         <nil>                  <nil>

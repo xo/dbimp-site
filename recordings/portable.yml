@@ -1,0 +1,15 @@
+title: One program, three databases
+size: 100x40
+cwd: tutorials
+needs: [CLICKHOUSE_DSN, RQLITE_DSN, LIBSQL_DSN]
+steps:
+  - sleep: 1s
+  - type: go run ./showcase/portable clickhouse "$CLICKHOUSE_DSN"
+  - wait: "$ "
+  - sleep: 2s
+  - type: go run ./showcase/portable rqlite "$RQLITE_DSN"
+  - wait: "$ "
+  - sleep: 2s
+  - type: go run ./showcase/portable libsql "$LIBSQL_DSN"
+  - wait: "$ "
+  - sleep: 2s

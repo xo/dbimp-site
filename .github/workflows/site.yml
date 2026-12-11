@@ -1,0 +1,41 @@
+# Checks every push and pull request with the local check. It builds the site
+# and publishes nothing, because the hosting is set up elsewhere (D10). See
+# docs/DEPLOY.md.
+name: site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # pnpm/action-setup installs the pnpm that packageManager in
+      # package.json names, so it must run before setup-node caches the store.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      # The build colors the Go code with transit, which needs the Go of
+      # highlight/go.mod (D11).
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: highlight/go.mod
+      - run: pnpm install --frozen-lockfile
+      # The tutorials that need a server skip when their variable is empty,
+      # so this check needs no server.
+      - run: bash scripts/precommit.sh
+        env:
+          SITE_URL: https://dbimp.xoxo.sh

@@ -1,0 +1,12 @@
+github.com/xo/transit v0.8.2 h1:7p1raQaFNAYVQ/JUswqWoiboOWCRr4mjZuUatPw6HUw=
+github.com/xo/transit v0.8.2/go.mod h1:ueke4BlW4h4kIbUEgQbZZSDLxKYSWWIMxXIjprpdT/8=
+github.com/xo/transit/grammars/bash v0.8.2 h1:3N1WHMe4exLsvDnYvNMHMJxyK36yeAYoApSJ07Pddcw=
+github.com/xo/transit/grammars/bash v0.8.2/go.mod h1:jEmMXAbsANBvQq2wSD2+POl9HKfFr1dKk7qeApFHYN8=
+github.com/xo/transit/grammars/go v0.8.2 h1:XR9+FNnowHlUBGmmtfBpoxiHZuFBc/oxhRE+nVhjiAg=
+github.com/xo/transit/grammars/go v0.8.2/go.mod h1:eDwVpe1J0ACKWjbZwtndbFXBGYW0CCy6xcRCFjP6tZI=
+github.com/xo/transit/grammars/json v0.8.2 h1:F1AKpvDLuMUdawAbx7BqlMrjfzcYW8cveIGd/15jBWo=
+github.com/xo/transit/grammars/json v0.8.2/go.mod h1:xlH5sW/7EoQQ1sW14TJ0HHr3jkDTmYG/B76nm91UbPU=
+github.com/xo/transit/grammars/postgres v0.8.2 h1:iUia3rwf2IQcAf0K+v7svDxzY73Syhjjd5xy2TnFkUw=
+github.com/xo/transit/grammars/postgres v0.8.2/go.mod h1:RfoYBrZY4NnmrNGbdXbvWbdezvDIyWDYvzy02CFmkFk=
+github.com/xo/transit/styles v0.8.2 h1:FtPhmEquU6PzkWa4FMQoFY9SpqU3FYnGCFbuS8NKeEM=
+github.com/xo/transit/styles v0.8.2/go.mod h1:VSvOlIHSFF048RVnU7zEGYO5TbgPt4d4IwGYqTa0C6g=

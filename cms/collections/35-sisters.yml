@@ -1,0 +1,9 @@
+# The pages of the group "Sister drivers" of the sidebar.
+name: sisters
+label: Sister drivers
+folder: src/content/docs/sisters
+extension: md
+format: frontmatter
+create: true
+slug: "{{slug}}"
+sortable_fields: [title]

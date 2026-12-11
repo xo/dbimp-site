@@ -1,0 +1,9 @@
+title: SQLite with no server and no cgo
+size: 100x30
+cwd: tutorials
+needs: []
+steps:
+  - sleep: 1s
+  - type: go run ./showcase/sqlite
+  - wait: "$ "
+  - sleep: 2s

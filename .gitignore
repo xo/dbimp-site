@@ -1,0 +1,40 @@
+# build output
+/dist/
+
+# made by scripts/prepare.mjs, from cms/ and the Sveltia CMS package
+/public/admin/
+
+# generated types
+/.astro/
+
+# dependencies. The site uses pnpm only, so a lock file of npm or yarn is a
+# mistake.
+/node_modules/
+/package-lock.json
+/yarn.lock
+
+# the recorder, when it is built with go build
+/record
+
+# logs and environment
+pnpm-debug.log*
+.env
+.env.*
+
+.DS_Store
+.idea/
+.vscode/
+
+# the agent skills are committed (D1), but the rest of .claude is one
+# person's settings and worktrees
+!/.agents/
+!/.claude/
+/.claude/settings.local.json
+/.claude/worktrees/
+
+# made by scripts/prepare.mjs from the Go code of the site (D11)
+/src/data/generated/highlight.json
+
+# made by scripts/prepare.mjs from src/assets/logo.svg (D12)
+/public/logo.json
+/highlight/highlight

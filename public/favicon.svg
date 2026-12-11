@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="dbimp">
+  <title>dbimp</title>
+  <rect width="64" height="64" rx="12" fill="#282c34"/>
+  <text x="32" y="42" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="28" font-weight="700" fill="#56b6c2">db</text>
+</svg>

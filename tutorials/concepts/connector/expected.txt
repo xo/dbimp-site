@@ -1,0 +1,2 @@
+connected to database default
+the driver name: clickhouse

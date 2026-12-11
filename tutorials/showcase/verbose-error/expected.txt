@@ -1,0 +1,5 @@
+ERROR:  60: Unknown table expression identifier 'no_such_table'. In scope SELECT * FROM no_such_table.
+DETAIL:  UNKNOWN_TABLE
+HTTP STATUS:  404
+errors.Is ErrAuthentication: true
+errors.As refuser: true

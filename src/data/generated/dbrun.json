@@ -1,0 +1,574 @@
+{
+    "dbmeta": "v0.54.1",
+    "drivers": {
+        "arangodb": {
+            "env": "ARANGODB_DSN",
+            "products": [
+                {
+                    "product": "arangodb",
+                    "release": "arangodb-3.12.14",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "arangodb",
+                    "releases": [
+                        "arangodb-3.12.14"
+                    ]
+                }
+            ]
+        },
+        "avatica": {
+            "env": "AVATICA_DSN",
+            "products": [
+                {
+                    "product": "avatica",
+                    "release": "avatica-1.29.0",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "avatica",
+                    "releases": [
+                        "avatica-1.28.0",
+                        "avatica-1.29.0"
+                    ]
+                },
+                {
+                    "product": "phoenix",
+                    "release": "phoenix-2.0-5.0",
+                    "kind": "container",
+                    "tier": "staged",
+                    "scheme": "avatica",
+                    "releases": [
+                        "phoenix-2.0-5.0"
+                    ]
+                }
+            ]
+        },
+        "bigquery": {
+            "env": "BIGQUERY_DSN",
+            "products": [
+                {
+                    "product": "bigquery",
+                    "release": "bigquery-0.8.1",
+                    "kind": "container",
+                    "tier": "staged",
+                    "scheme": "bigquery",
+                    "releases": [
+                        "bigquery-0.8.1"
+                    ]
+                }
+            ]
+        },
+        "cassandra": {
+            "env": "CASSANDRA_DSN",
+            "products": [
+                {
+                    "product": "cassandra",
+                    "release": "cassandra-5.0",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "cassandra",
+                    "releases": [
+                        "cassandra-3.11",
+                        "cassandra-4.0",
+                        "cassandra-4.1",
+                        "cassandra-5.0"
+                    ]
+                },
+                {
+                    "product": "scylla",
+                    "release": "scylla-2026.4",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "scylla",
+                    "releases": [
+                        "scylla-2025.1",
+                        "scylla-2026.1",
+                        "scylla-2026.2",
+                        "scylla-2026.3",
+                        "scylla-2026.4"
+                    ]
+                }
+            ]
+        },
+        "clickhouse": {
+            "env": "CLICKHOUSE_DSN",
+            "products": [
+                {
+                    "product": "clickhouse",
+                    "release": "clickhouse-26.11",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "clickhouse",
+                    "releases": [
+                        "clickhouse-25.3",
+                        "clickhouse-25.8",
+                        "clickhouse-26.8",
+                        "clickhouse-26.9",
+                        "clickhouse-26.11"
+                    ]
+                }
+            ]
+        },
+        "cosmos": {
+            "env": "COSMOS_DSN",
+            "products": [
+                {
+                    "product": "cosmos",
+                    "release": "cosmos-EN20261019",
+                    "kind": "container",
+                    "tier": "staged",
+                    "scheme": "cosmos",
+                    "releases": [
+                        "cosmos-EN20261019"
+                    ]
+                }
+            ]
+        },
+        "couchbase": {
+            "env": "COUCHBASE_DSN",
+            "products": [
+                {
+                    "product": "couchbase",
+                    "release": "couchbase-8.0.3",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "couchbase",
+                    "releases": [
+                        "couchbase-7.2.9",
+                        "couchbase-7.6.12",
+                        "couchbase-8.0.3"
+                    ]
+                }
+            ]
+        },
+        "databend": {
+            "env": "DATABEND_DSN",
+            "products": [
+                {
+                    "product": "databend",
+                    "release": "databend-1.2.954",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "databend",
+                    "releases": [
+                        "databend-1.2.881",
+                        "databend-1.2.954"
+                    ]
+                }
+            ]
+        },
+        "drill": {
+            "env": "DRILL_DSN",
+            "products": [
+                {
+                    "product": "drill",
+                    "release": "drill-1.22.0",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "drill",
+                    "releases": [
+                        "drill-1.21.2",
+                        "drill-1.22.0"
+                    ]
+                }
+            ]
+        },
+        "druid": {
+            "env": "DRUID_DSN",
+            "products": [
+                {
+                    "product": "druid",
+                    "release": "druid-39.0.0",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "druid",
+                    "releases": [
+                        "druid-37.0.0",
+                        "druid-38.0.0",
+                        "druid-39.0.0"
+                    ]
+                }
+            ]
+        },
+        "dynamodb": {
+            "env": "DYNAMODB_DSN",
+            "products": [
+                {
+                    "product": "dynamodb",
+                    "release": "dynamodb-3.3.2",
+                    "kind": "container",
+                    "tier": "staged",
+                    "scheme": "dynamodb",
+                    "releases": [
+                        "dynamodb-3.2.0",
+                        "dynamodb-3.3.2"
+                    ]
+                }
+            ]
+        },
+        "elasticsearch": {
+            "env": "ELASTICSEARCH_DSN",
+            "products": [
+                {
+                    "product": "elasticsearch",
+                    "release": "elasticsearch-9.5.7",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "elasticsearch",
+                    "releases": [
+                        "elasticsearch-8.19.23",
+                        "elasticsearch-9.4.8",
+                        "elasticsearch-9.5.7"
+                    ]
+                }
+            ]
+        },
+        "exasol": {
+            "env": "EXASOL_DSN",
+            "products": [
+                {
+                    "product": "exasol",
+                    "release": "exasol-2026.2.0",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "exasol",
+                    "releases": [
+                        "exasol-2025.2.1",
+                        "exasol-2026.2.0"
+                    ]
+                }
+            ]
+        },
+        "hive": {
+            "env": "HIVE_DSN",
+            "products": [
+                {
+                    "product": "hive",
+                    "release": "hive-4.2.1",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "hive",
+                    "releases": [
+                        "hive-4.0.1",
+                        "hive-4.2.1"
+                    ]
+                },
+                {
+                    "product": "impala",
+                    "release": "impala-4.5.3",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "impala",
+                    "releases": [
+                        "impala-4.4.1",
+                        "impala-4.5.3"
+                    ]
+                }
+            ]
+        },
+        "influxdb": {
+            "env": "INFLUXDB_DSN",
+            "products": [
+                {
+                    "product": "influxdb",
+                    "release": "influxdb-3.12.1",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "influxdb",
+                    "releases": [
+                        "influxdb-1.11.8",
+                        "influxdb-1.13.1",
+                        "influxdb-2.8.0",
+                        "influxdb-2.9.1",
+                        "influxdb-3.10.6",
+                        "influxdb-3.11.7",
+                        "influxdb-3.12.1"
+                    ]
+                }
+            ]
+        },
+        "libsql": {
+            "env": "LIBSQL_DSN",
+            "products": [
+                {
+                    "product": "libsql",
+                    "release": "libsql-0.24.33",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "libsql",
+                    "releases": [
+                        "libsql-0.24.33"
+                    ]
+                }
+            ]
+        },
+        "neo4j": {
+            "env": "NEO4J_DSN",
+            "products": [
+                {
+                    "product": "neo4j",
+                    "release": "neo4j-2026.10.2",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "neo4j",
+                    "releases": [
+                        "neo4j-5.26.34",
+                        "neo4j-2026.10.2"
+                    ]
+                }
+            ]
+        },
+        "odbc": {
+            "env": "ODBC_DSN",
+            "products": [
+                {
+                    "product": "postgres",
+                    "release": "postgres-19",
+                    "kind": "container",
+                    "tier": "tested",
+                    "scheme": "postgres",
+                    "releases": [
+                        "postgres-9.6",
+                        "postgres-10",
+                        "postgres-11",
+                        "postgres-12",
+                        "postgres-13",
+                        "postgres-14",
+                        "postgres-15",
+                        "postgres-16",
+                        "postgres-17",
+                        "postgres-18",
+                        "postgres-19"
+                    ]
+                },
+                {
+                    "product": "mariadb",
+                    "release": "mariadb-13.1",
+                    "kind": "container",
+                    "tier": "tested",
+                    "scheme": "mysql",
+                    "releases": [
+                        "mariadb-10.6",
+                        "mariadb-10.11",
+                        "mariadb-11.4",
+                        "mariadb-11.8",
+                        "mariadb-12.3",
+                        "mariadb-13.0",
+                        "mariadb-13.1"
+                    ]
+                },
+                {
+                    "product": "mysql",
+                    "release": "mysql-26.10",
+                    "kind": "container",
+                    "tier": "tested",
+                    "scheme": "mysql",
+                    "releases": [
+                        "mysql-8.4",
+                        "mysql-9.7",
+                        "mysql-26.7",
+                        "mysql-26.10"
+                    ]
+                },
+                {
+                    "product": "sqlserver",
+                    "release": "sqlserver-2025",
+                    "kind": "container",
+                    "tier": "tested",
+                    "scheme": "sqlserver",
+                    "releases": [
+                        "sqlserver-2008R2",
+                        "sqlserver-2012",
+                        "sqlserver-2014",
+                        "sqlserver-2016",
+                        "sqlserver-2017",
+                        "sqlserver-2019",
+                        "sqlserver-2022",
+                        "sqlserver-2025"
+                    ]
+                },
+                {
+                    "product": "sqlite3",
+                    "release": "sqlite3",
+                    "kind": "embedded",
+                    "tier": "tested",
+                    "scheme": "sqlite3",
+                    "releases": [
+                        "sqlite3"
+                    ]
+                },
+                {
+                    "product": "duckdb",
+                    "release": "duckdb",
+                    "kind": "embedded",
+                    "tier": "tested",
+                    "scheme": "duckdb",
+                    "releases": [
+                        "duckdb"
+                    ]
+                }
+            ]
+        },
+        "opensearch": {
+            "env": "OPENSEARCH_DSN",
+            "products": [
+                {
+                    "product": "opensearch",
+                    "release": "opensearch-3.10.1",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "opensearch",
+                    "releases": [
+                        "opensearch-2.19.7",
+                        "opensearch-3.9.0",
+                        "opensearch-3.10.1"
+                    ]
+                }
+            ]
+        },
+        "oracle": {
+            "env": "ORACLE_DSN",
+            "products": [
+                {
+                    "product": "oracle",
+                    "release": "oracle-26ai",
+                    "kind": "container",
+                    "tier": "tested",
+                    "scheme": "oracle",
+                    "releases": [
+                        "oracle-11g",
+                        "oracle-18c",
+                        "oracle-19c",
+                        "oracle-21c",
+                        "oracle-23ai",
+                        "oracle-nne-26ai",
+                        "oracle-26ai",
+                        "oracle-adb-26ai",
+                        "oracle-adb-19c"
+                    ]
+                }
+            ]
+        },
+        "pinot": {
+            "env": "PINOT_DSN",
+            "products": [
+                {
+                    "product": "pinot",
+                    "release": "pinot-1.5.1",
+                    "kind": "container",
+                    "tier": "staged",
+                    "scheme": "pinot",
+                    "releases": [
+                        "pinot-1.4.0",
+                        "pinot-1.5.1"
+                    ]
+                }
+            ]
+        },
+        "rqlite": {
+            "env": "RQLITE_DSN",
+            "products": [
+                {
+                    "product": "rqlite",
+                    "release": "rqlite-10.8.0",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "rqlite",
+                    "releases": [
+                        "rqlite-9.4.5",
+                        "rqlite-10.6.3",
+                        "rqlite-10.8.0"
+                    ]
+                }
+            ]
+        },
+        "solr": {
+            "env": "SOLR_DSN",
+            "products": [
+                {
+                    "product": "solr",
+                    "release": "solr-10.1.0",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "solr",
+                    "releases": [
+                        "solr-9.9.0",
+                        "solr-9.10.1",
+                        "solr-10.0.0",
+                        "solr-10.1.0"
+                    ]
+                }
+            ]
+        },
+        "spanner": {
+            "env": "SPANNER_DSN",
+            "products": [
+                {
+                    "product": "spanneremulator",
+                    "release": "spanneremulator-1.5.59",
+                    "kind": "container",
+                    "tier": "staged",
+                    "scheme": "spanner",
+                    "releases": [
+                        "spanneremulator-1.5.59"
+                    ]
+                },
+                {
+                    "product": "spanner",
+                    "release": "spanner-2026.r4-lts",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "spanner",
+                    "releases": [
+                        "spanner-2026.r4-lts"
+                    ]
+                }
+            ]
+        },
+        "surrealdb": {
+            "env": "SURREALDB_DSN",
+            "products": [
+                {
+                    "product": "surrealdb",
+                    "release": "surrealdb-4.0.1",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "surrealdb",
+                    "releases": [
+                        "surrealdb-2.7.0",
+                        "surrealdb-3.1.6",
+                        "surrealdb-3.2.6",
+                        "surrealdb-3.3.4",
+                        "surrealdb-4.0.1"
+                    ]
+                }
+            ]
+        },
+        "trino": {
+            "env": "TRINO_DSN",
+            "products": [
+                {
+                    "product": "trino",
+                    "release": "trino-484",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "trino",
+                    "releases": [
+                        "trino-476",
+                        "trino-484"
+                    ]
+                },
+                {
+                    "product": "presto",
+                    "release": "presto-0.300",
+                    "kind": "container",
+                    "tier": "verified",
+                    "scheme": "trino",
+                    "releases": [
+                        "presto-0.299",
+                        "presto-0.300"
+                    ]
+                }
+            ]
+        }
+    }
+}

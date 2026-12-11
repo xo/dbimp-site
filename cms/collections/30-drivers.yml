@@ -1,0 +1,9 @@
+# The pages of the group "Drivers" of the sidebar.
+name: drivers
+label: Drivers
+folder: src/content/docs/drivers
+extension: md
+format: frontmatter
+create: true
+slug: "{{slug}}"
+sortable_fields: [title]

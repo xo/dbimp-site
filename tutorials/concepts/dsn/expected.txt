@@ -1,0 +1,9 @@
+dsn: clickhouse://analyst:xxxxx@db.example.com:8443/sales?tls=true
+host: db.example.com
+port: 8443
+tls: true
+user: analyst
+password length: 9
+database: sales
+unknown key: true
+wrong scheme: true

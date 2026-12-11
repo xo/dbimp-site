@@ -1,0 +1,4 @@
+row 1
+  cluster_name string Test Cluster
+  data_center string datacenter1
+  rack string rack1

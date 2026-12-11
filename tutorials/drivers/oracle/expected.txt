@@ -1,0 +1,6 @@
+row 1
+  ANSWER *apd.Decimal 42
+  GREETING string hello
+  PRICE *apd.Decimal 1.5
+  DAY time.Time 2026-01-02 00:00:00 +0000 UTC
+  ABSENT <nil> <nil>

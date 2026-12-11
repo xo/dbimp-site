@@ -1,0 +1,6 @@
+column 1: zebra, database type STRING, Go type string, nullable false
+column 2: apple, database type INT32, Go type int64, nullable false
+column 3: maybe_text, database type STRING, Go type string, nullable true
+column 4: maybe_int, database type INT64, Go type int64, nullable true
+zebra "z", apple 1
+maybe_text valid false, maybe_int valid true value 5

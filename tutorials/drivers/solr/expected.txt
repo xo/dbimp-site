@@ -1,0 +1,8 @@
+row 1
+  id string tutorial_1
+  name_s string hello
+  size_i int64 42
+row 2
+  id string tutorial_2
+  name_s <nil> <nil>
+  size_i int64 7

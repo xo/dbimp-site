@@ -1,0 +1,9 @@
+EMBEDDING  []float32      [1.5 2.5 3.5]
+FLAG       bool           true
+ELAPSED    time.Duration  51h4m5s
+MOMENT     time.Time      2026-01-02 03:04:05.678 +0000 UTC
+ABSENT     <nil>          <nil>
+
+ERROR:  ORA-00942: table or view "TUTORIAL"."NO_SUCH_TABLE" does not exist
+LINE 2: from tutorial.no_such_table
+                      ^

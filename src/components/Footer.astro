@@ -1,0 +1,15 @@
+---
+// Starlight's footer, with the visible link to the Markdown twin of the page
+// for agents (D9). Head.astro holds the machine readable link.
+import Default from "@astrojs/starlight/components/Footer.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+---
+
+<p class="dbimp-twin">
+  <a href={twin}>View as Markdown</a>
+</p>
+<Default>
+  <slot />
+</Default>

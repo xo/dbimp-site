@@ -1,0 +1,6 @@
+row 1
+  answer int64 42
+  greeting string hello
+  price *apd.Decimal 1.50
+  day dbimp.Date 2026-01-02
+  absent <nil> <nil>

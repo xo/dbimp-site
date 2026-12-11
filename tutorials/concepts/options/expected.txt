@@ -1,0 +1,4 @@
+argument: max_threads = 2
+context: max_threads = 3
+both: max_threads = 4
+a write in a read only context fails: true

@@ -1,0 +1,9 @@
+$ go run ./showcase/portable clickhouse "$CLICKHOUSE_DSN"
+two int64 2
+s string text
+$ go run ./showcase/portable rqlite "$RQLITE_DSN"
+two int64 2
+s string text
+$ go run ./showcase/portable libsql "$LIBSQL_DSN"
+two int64 2
+s string text

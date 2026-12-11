@@ -1,0 +1,9 @@
+title: A round trip of each type
+size: 100x30
+cwd: tutorials
+needs: [CLICKHOUSE_DSN]
+steps:
+  - sleep: 1s
+  - type: go run ./showcase/roundtrip
+  - wait: "$ "
+  - sleep: 2s

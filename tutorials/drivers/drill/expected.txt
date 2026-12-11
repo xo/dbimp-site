@@ -1,0 +1,5 @@
+row 1
+  answer int64 42
+  greeting string hello
+  price *apd.Decimal 1.50
+  absent <nil> <nil>

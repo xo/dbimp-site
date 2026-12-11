@@ -1,0 +1,9 @@
+big_decimal  DECIMAL                *apd.Decimal     12345678901234567890.123456789
+day          DATE                   dbimp.Date       2026-01-02
+instant      DATETIME64             time.Time        2026-01-02 03:04:05.678 +0000 UTC
+absent       INT32                  <nil>            <nil>
+present      UINT8                  int64            7
+numbers      ARRAY                  []interface {}   [1 2 3]
+id           UUID                   uuid.UUID        61f0c404-5cb3-11e7-907b-a6006ad3dba0
+biggest      UINT64                 uint64           18446744073709551615
+flag         BOOL                   bool             true

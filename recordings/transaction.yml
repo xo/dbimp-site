@@ -1,0 +1,9 @@
+title: A rollback and a commit on libSQL
+size: 100x30
+cwd: tutorials
+needs: [LIBSQL_DSN]
+steps:
+  - sleep: 1s
+  - type: go run ./showcase/transaction
+  - wait: "$ "
+  - sleep: 2s

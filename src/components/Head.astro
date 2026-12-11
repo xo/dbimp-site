@@ -1,0 +1,79 @@
+---
+// Starlight's head, with the link to the Markdown twin of the page, for
+// agents, the structured data of the page (D14), and the scripts that play the
+// recordings of a page and copy its code blocks.
+//
+// The structured data is JSON-LD in the head and has three parts: the project
+// as SoftwareSourceCode on the home page, a TechArticle on every other page,
+// and a BreadcrumbList on every page below the home page. It names only what
+// the pages say. It has no rating, no review and no FAQ.
+import Default from "@astrojs/starlight/components/Head.astro";
+import drivers from "../data/generated/drivers.json";
+
+const site = Astro.site ?? new URL("https://dbimp.xoxo.sh");
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+const { entry } = Astro.locals.starlightRoute;
+const title: string = entry.data.title;
+const description: string | undefined = entry.data.description;
+const url = new URL(Astro.url.pathname, site).href;
+
+const project = {
+  "@type": "SoftwareSourceCode",
+  "@id": new URL("/#project", site).href,
+  name: "dbimp",
+  description:
+    "Go database/sql drivers for databases that have no idiomatic Go driver and take queries over HTTP.",
+  url: new URL("/", site).href,
+  codeRepository: "https://github.com/xo/dbimp",
+  programmingLanguage: "Go",
+  license: `https://github.com/xo/dbimp/blob/${drivers.version}/LICENSE`,
+  version: drivers.version,
+};
+
+const segments = path.split("/").filter(Boolean);
+const crumbs = segments.map((_, i) => ({
+  "@type": "ListItem",
+  position: i + 2,
+  name: i === segments.length - 1 ? title : segments[i].split("-").join(" "),
+  item: new URL("/" + segments.slice(0, i + 1).join("/") + "/", site).href,
+}));
+
+const graph: object[] = [];
+if (path === "") {
+  graph.push({ "@context": "https://schema.org", ...project });
+} else {
+  graph.push({
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: title,
+    ...(description ? { description } : {}),
+    url,
+    inLanguage: "en",
+    isPartOf: { "@id": project["@id"] },
+  });
+  graph.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "dbimp", item: new URL("/", site).href },
+      ...crumbs,
+    ],
+  });
+}
+// A < in the text must not end the script element.
+const json = graph.map((g) => JSON.stringify(g).split("<").join("\\u003c"));
+---
+
+<Default>
+  <slot />
+</Default>
+<link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+{json.map((j) => (
+  <script type="application/ld+json" set:html={j} />
+))}
+
+<script>
+  import "../scripts/cast.ts";
+  import "../scripts/code.ts";
+</script>

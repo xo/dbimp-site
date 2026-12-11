@@ -1,0 +1,9 @@
+# The pages of the group "Concepts" of the sidebar.
+name: concepts
+label: Concepts
+folder: src/content/docs/concepts
+extension: md
+format: frontmatter
+create: true
+slug: "{{slug}}"
+sortable_fields: [title]

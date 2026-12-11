@@ -1,0 +1,9 @@
+title: A first program on ClickHouse
+size: 100x20
+cwd: tutorials
+needs: [CLICKHOUSE_DSN]
+steps:
+  - sleep: 1s
+  - type: go run ./start/first-program
+  - wait: "$ "
+  - sleep: 2s

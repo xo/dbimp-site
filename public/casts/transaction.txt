@@ -1,0 +1,6 @@
+$ go run ./showcase/transaction
+rows inside the transaction: 1
+rows after the rollback: 0
+rows inside the transaction: 1
+rows after the commit: 1
+$

@@ -1,0 +1,8 @@
+$ go run ./showcase/roundtrip
+decimal ok
+date ok
+time ok
+null ok
+string ok
+bool ok
+$
