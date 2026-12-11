@@ -1,8 +1,10 @@
 ---
 title: SQLite Go driver (database/sql, pure Go)
-description: SQLite Go driver for database/sql with no cgo. SQLite is built for WebAssembly and runs in a browser or on wazero. In memory databases, DSN and a program.
+description: SQLite Go driver for database/sql with no cgo, built for the browser build of usql. Not for production use. In memory databases, DSN and a program.
 ---
-SQLite is an embedded SQL database. The `sqlite3wasm` driver is a `database/sql` driver that needs no cgo. It embeds SQLite built for WebAssembly, and it registers the one name `sqlite3wasm`. It is a sister of dbimp, in the separate module `github.com/xo/sqlite3wasm`. It follows the conventions of [the dbimp family](/concepts/family/). It is made for Go programs that run in a web browser.
+SQLite is an embedded SQL database. The `sqlite3wasm` driver is a `database/sql` driver that needs no cgo. It embeds SQLite built for WebAssembly, and it registers the one name `sqlite3wasm`. It is a sister of dbimp, in the separate module `github.com/xo/sqlite3wasm`. It follows the conventions of [the dbimp family](/concepts/family/).
+
+This driver is not meant for production use. It works, but for SQLite in a Go program outside a web browser, use [`github.com/mattn/go-sqlite3`](https://github.com/mattn/go-sqlite3), [`modernc.org/sqlite`](https://pkg.go.dev/modernc.org/sqlite), or another SQLite driver. The main use of `sqlite3wasm` is the web browser build of [usql](https://usql.app), which runs as WebAssembly.
 
 ::driver{name="sqlite3wasm" part="start"}
 
@@ -19,7 +21,7 @@ The program opens an in memory database, so it needs no server and no environmen
 ## What is special about SQLite, in pure Go
 
 - In a program built with `GOOS=js GOARCH=wasm`, the WebAssembly engine of the browser runs SQLite next to the Go program, through `syscall/js`. On every other target, wazero runs the same module inside the Go program.
-- The wazero build exists so that `go test ./...` runs on any computer. It is not meant for production. For SQLite in a Go program outside a browser, the README of the driver points to `mattn/go-sqlite3` and `modernc.org/sqlite`.
+- The wazero build exists so that `go test ./...` runs on any computer. It is not meant for production. For SQLite in a Go program outside a browser, use `mattn/go-sqlite3`, `modernc.org/sqlite`, or another SQLite driver.
 - Every database is in memory. The name `:memory:` opens a database for one connection. Any other name, such as `northwind.db`, opens a database that every connection of the same `sql.DB` shares.
 - The DSN can start with the scheme `sqlite3wasm:`, and the key `pragma` runs a pragma on each new connection, as in `sqlite3wasm:northwind.db?pragma=foreign_keys(0)`.
 - Call `Preload` before you open a named database to give it starting content, such as a file that a page fetched. `Conn.Serialize` returns the bytes of a database.
