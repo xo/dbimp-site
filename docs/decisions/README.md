@@ -27,7 +27,7 @@ numbering. A reference to one of theirs names the repository, as in "dbimp D35".
 | [D7](D007-the-facts-of-the-drivers-are-generated.md)                       | The facts of the drivers are generated                       | Proposed                |
 | [D8](D008-the-recordings-play-in-ghostty-web.md)                           | The recordings play in ghostty-web                           | Proposed. Amends D5     |
 | [D9](D009-every-page-has-a-markdown-twin-and-llms-txt.md)                  | Every page has a Markdown twin, and the site has llms.txt    | Proposed                |
-| [D10](D010-hosting-and-dns-are-handled-elsewhere.md)                       | Hosting and DNS are handled elsewhere                        | Decided                 |
+| [D10](D010-hosting-and-dns-are-handled-elsewhere.md)                       | Hosting and DNS are handled elsewhere                        | Decided. Amended by D19 |
 | [D11](D011-the-code-has-the-colors-of-transit.md)                          | The code has the colors of transit                           | Proposed                |
 | [D12](D012-the-wordmark-is-text-and-the-logo-is-open.md)                   | The wordmark is text, and the logo is open                   | Proposed                |
 | [D13](D013-one-picture-serves-every-link-preview.md)                       | One picture serves every link preview                        | Proposed                |
@@ -36,3 +36,4 @@ numbering. A reference to one of theirs names the repository, as in "dbimp D35".
 | [D16](D016-four-sister-drivers-are-shown-like-the-drivers-of-dbimp.md)     | Four sister drivers are shown like the drivers of dbimp      | Proposed                |
 | [D17](D017-every-driver-page-says-how-to-try-it-with-dbrun.md)             | Every driver page says how to try it with dbrun              | Proposed                |
 | [D18](D018-the-tutorials-are-a-module-and-run-for-real.md)                 | The tutorials are a module, and they run for real            | Proposed                |
+| [D19](D019-github-pages-serves-the-site.md)                                | GitHub Pages serves the site                                 | Decided. Amends D10     |

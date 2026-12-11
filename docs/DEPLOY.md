@@ -1,15 +1,18 @@
 # Building, publishing and being found
 
 The site is static. `pnpm build` writes it to `dist/`. Any web server can serve
-that folder. The hosting and the DNS of `https://dbimp.xoxo.sh` are set up
-elsewhere (D10). This repository only keeps the address right:
+that folder. GitHub Pages serves `https://dbimp.xoxo.sh` (D19). Another
+session set up the DNS and the certificate (D10). This repository keeps the
+address right and publishes the build:
 
 - `SITE_URL` defaults to `https://dbimp.xoxo.sh` in `astro.config.mjs`. Every
   absolute address in the pages, the sitemap, `robots.txt`, `llms.txt` and the
   twins comes from it.
 - `public/CNAME` holds `dbimp.xoxo.sh`, for a host that reads it.
-- `.github/workflows/site.yml` builds the site and checks it. It publishes
-  nothing.
+- `.github/workflows/site.yml` builds the site and checks it. On a push to
+  `main`, its job `deploy` publishes `dist/` to GitHub Pages, when the variable
+  `PAGES_ENABLED` of the repository is `true`. The source of GitHub Pages must
+  be "GitHub Actions".
 
 ## What the host must do
 
