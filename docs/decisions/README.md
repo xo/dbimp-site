@@ -32,7 +32,7 @@ numbering. A reference to one of theirs names the repository, as in "dbimp D35".
 | [D12](D012-the-wordmark-is-text-and-the-logo-is-open.md)                   | The wordmark is text, and the logo is open                   | Proposed                |
 | [D13](D013-one-picture-serves-every-link-preview.md)                       | One picture serves every link preview                        | Proposed                |
 | [D14](D014-discoverability-is-built-in-and-claims-no-effect.md)            | Discoverability is built in, and the site claims no effect   | Proposed                |
-| [D15](D015-the-repository-takes-discussions-only.md)                       | The repository takes discussions only                        | Proposed                |
+| [D15](D015-the-repository-takes-discussions-only.md)                       | The repository takes discussions only                        | Decided                 |
 | [D16](D016-four-sister-drivers-are-shown-like-the-drivers-of-dbimp.md)     | Four sister drivers are shown like the drivers of dbimp      | Proposed                |
 | [D17](D017-every-driver-page-says-how-to-try-it-with-dbrun.md)             | Every driver page says how to try it with dbrun              | Proposed                |
 | [D18](D018-the-tutorials-are-a-module-and-run-for-real.md)                 | The tutorials are a module, and they run for real            | Proposed                |
