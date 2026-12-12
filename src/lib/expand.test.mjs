@@ -16,7 +16,7 @@ test("a dbimp driver and a sister driver have their own import paths", () => {
 
 test("the start part names the import line and the DSN", () => {
   const text = driverMarkdown("clickhouse", "start", "test");
-  assert.match(text, /go get github\.com\/xo\/dbimp\/clickhouse@v/);
+  assert.match(text, /go get github\.com\/xo\/dbimp\/clickhouse@latest/);
   assert.match(text, /_ "github\.com\/xo\/dbimp\/clickhouse"/);
 });
 

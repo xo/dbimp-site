@@ -148,7 +148,7 @@ function startMarkdown(d, where) {
       ? `This driver is a sister of dbimp. It is the module \`${module}\`, which is outside the dbimp module and has its own releases. This page documents ${v}. [The dbimp family](/concepts/family/) says why.`
       : `The driver is the package \`${path}\`. The module is \`${module}\`, and this page documents ${v}. The driver needs Go 1.27 and no cgo.`,
     "",
-    fence("sh", `go get ${path}@${v}`),
+    fence("sh", `go get ${path}@latest`),
     "",
   ];
   if (d.requirements) {
