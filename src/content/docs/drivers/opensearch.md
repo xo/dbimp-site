@@ -24,6 +24,7 @@ The program reads the DSN from the environment variable `OPENSEARCH_DSN` and ope
 - The SQL plugin has no way to stop a statement. A cancelled context closes the request and the cursor only.
 - The server applies caps to a result and gives no sign. The OpenSearch document of dbimp lists them.
 - OpenSearch has no transactions.
+- The DSN takes three keys for the check of the TLS certificate. Each needs `tls=true`, and the driver refuses a DSN that sets one without it. `tls_server_name` is the name that the certificate must hold, and the default is the host of the DSN. `tls_ca` is the PEM text of the certificate authority that signs the certificate of the server, or the path of a file that holds it. The driver trusts that authority and no other. `tls_skip_verify=true` accepts any certificate, which is a last resort, and it cannot appear with `tls_ca`. Use `tls_ca` with `tls_server_name` when you reach a server through a tunnel or a port forward, because the certificate names the service and not `127.0.0.1`.
 
 ## Related drivers
 

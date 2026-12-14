@@ -7,11 +7,13 @@ The program connects to PostgreSQL through its ODBC driver and runs one query wi
 
 ::program{name="showcase/odbc"}
 
+::cast[ODBC types mapped to Go kinds]{name="odbc"}
+
 ## What the output says
 
 The numeric column is a `*apd.Decimal`. The date, the time and the timestamp are `dbimp.Date`, `dbimp.LocalTime` and `dbimp.LocalDateTime`. The NULL is `nil`. These are the same kinds as in [values and Go types](/concepts/values/).
 
-The machine that ran it needs a C ODBC driver manager and the ODBC driver of PostgreSQL. No recording exists for this program.
+The machine that ran it needs a C ODBC driver manager and the ODBC driver of PostgreSQL. The recording ran against PostgreSQL 17 from dbrun.
 
 ## Back
 

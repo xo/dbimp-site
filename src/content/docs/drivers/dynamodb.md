@@ -8,7 +8,7 @@ Amazon DynamoDB is a store of items. An item is a map of attributes, and each ta
 
 ## A working program
 
-The program reads the DSN from the environment variable `DYNAMODB_DSN` and opens it with the name `dynamodb`. It runs a PartiQL statement and prints the rows.
+The program reads the DSN from the environment variable `DYNAMODB_DSN` and opens it with the name `dynamodb`. A PartiQL statement cannot make a table, and the driver sends no DDL. So the program first makes a table with the `CreateTable` call of the API, which it signs with `dbimp.SignV4`, the AWS Signature Version 4 code that the root package exports. It waits until the table is active, puts two items in it with PartiQL, prints the rows of `SELECT *`, and deletes the table when it ends. If the table exists already, the program stops and leaves it alone.
 
 ::program{name="drivers/dynamodb"}
 

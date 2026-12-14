@@ -1,0 +1,9 @@
+title: Cassandra paging with database/sql
+size: 100x30
+cwd: tutorials
+needs: [CASSANDRA_DSN]
+steps:
+  - sleep: 1s
+  - type: go run ./showcase/cassandra
+  - wait: "$ "
+  - sleep: 2s

@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -145,9 +146,13 @@ func nextLink(link string) string {
 	return ""
 }
 
+// maintainerName matches the name of a maintainer in the notes of an old
+// release. A page does not name a maintainer, so the notes say "a maintainer".
+var maintainerName = regexp.MustCompile(`\bKen\b`)
+
 // convertReleases returns the published releases of in, newest first. It
 // leaves out the drafts. A body has line feeds for line ends, and no space at
-// its start or end. A release with no name takes its tag as its name.
+// its start or end, and it names no maintainer. A release with no name takes its tag as its name.
 func convertReleases(in []apiRelease) []release {
 	published := slices.DeleteFunc(slices.Clone(in), func(r apiRelease) bool {
 		return r.Draft || r.PublishedAt == nil
@@ -158,6 +163,7 @@ func convertReleases(in []apiRelease) []release {
 	out := make([]release, 0, len(published))
 	for _, r := range published {
 		body := strings.ReplaceAll(r.Body, "\r\n", "\n")
+		body = maintainerName.ReplaceAllString(body, "a maintainer")
 		out = append(out, release{
 			Tag:  r.TagName,
 			Name: cmp.Or(strings.TrimSpace(r.Name), r.TagName),

@@ -7,11 +7,13 @@ The program inserts a thousand rows, reads them with a page size of one hundred 
 
 ::program{name="showcase/cassandra"}
 
+::cast[Cassandra paging with database/sql]{name="cassandra"}
+
 ## What the output says
 
 The line says the page size, the number of rows, the sum and the number of NULL notes. The sum of one to one thousand is 500500, and five hundred notes are NULL, so the rows arrived whole.
 
-No recording exists for this program. It ran against `cassandra-5.0` from dbrun, and the output above is from that run.
+The recording ran against `cassandra-5.0` from dbrun, and the output above is from that run.
 
 ## Next
 

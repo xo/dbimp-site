@@ -1,0 +1,3 @@
+$ go run ./showcase/cassandra
+page size 100, rows 1000, sum 500500, NULL notes 500
+$

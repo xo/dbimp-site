@@ -24,6 +24,7 @@ The program reads the DSN from the environment variable `ARANGODB_DSN` and opens
 - A transaction is a stream transaction. It names every collection of the database that is not a system collection.
 - AQL has no `CREATE` or `DROP`. The driver takes `CREATE` and `DROP` of collections and indexes itself.
 - A statement outside a transaction that uses `WithReadonly` fails with `dbimp.ErrNotSupported`, because the cursor has no option that refuses a write.
+- The DSN takes three keys for the check of the TLS certificate. Each needs `tls=true`, and the driver refuses a DSN that sets one without it. `tls_server_name` is the name that the certificate must hold, and the default is the host of the DSN. `tls_ca` is the PEM text of the certificate authority that signs the certificate of the server, or the path of a file that holds it. The driver trusts that authority and no other. `tls_skip_verify=true` accepts any certificate, which is a last resort, and it cannot appear with `tls_ca`. Use `tls_ca` with `tls_server_name` when you reach a server through a tunnel or a port forward, because the certificate names the service and not `127.0.0.1`.
 
 ## Related drivers
 

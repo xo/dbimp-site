@@ -3,6 +3,7 @@ package main
 import (
 	"slices"
 	"testing"
+	"time"
 )
 
 func TestCells(t *testing.T) {
@@ -61,5 +62,14 @@ func TestReadmeFeatures(t *testing.T) {
 	want := []string{"One thing that goes on.", "Two with a link."}
 	if got := readmeFeatures(text); !slices.Equal(got, want) {
 		t.Errorf("readmeFeatures = %q, want %q", got, want)
+	}
+}
+
+func TestConvertReleasesNamesNoMaintainer(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
+	got := convertReleases([]apiRelease{{TagName: "v1", Body: "The questions that Ken answered. Kent stays.", PublishedAt: &at}})
+	if want := "The questions that a maintainer answered. Kent stays."; len(got) != 1 || got[0].Body != want {
+		t.Errorf("got %+v, want the body %q", got, want)
 	}
 }

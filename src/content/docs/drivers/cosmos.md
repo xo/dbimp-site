@@ -8,7 +8,7 @@ Azure Cosmos DB with the API for NoSQL is a document database that takes a query
 
 ## A working program
 
-The program reads the DSN from the environment variable `COSMOS_DSN` and opens it with the name `cosmos`. It sends a query to a container and prints the rows.
+The program reads the DSN from the environment variable `COSMOS_DSN` and opens it with the name `cosmos`. The DSN names a database and a container, and the driver cannot make them. So the program first makes them with the REST API of Cosmos DB, if they do not exist. It signs those two requests with the master key of the DSN, and it writes the signature with the standard library. Then it sends a query to the container and prints the rows. When it ends, it deletes the database or the container that it made, and it leaves one that it found.
 
 ::program{name="drivers/cosmos"}
 

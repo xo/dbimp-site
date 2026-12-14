@@ -1,0 +1,9 @@
+title: ODBC types mapped to Go kinds
+size: 100x30
+cwd: tutorials
+needs: [ODBC_DSN]
+steps:
+  - sleep: 1s
+  - type: go run ./showcase/odbc
+  - wait: "$ "
+  - sleep: 2s

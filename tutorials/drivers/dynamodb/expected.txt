@@ -1,0 +1,4 @@
+row 1
+   map[string]interface {} map[id:2 name:second]
+row 2
+   map[string]interface {} map[id:1 name:first price:1.5 tags:[a b]]

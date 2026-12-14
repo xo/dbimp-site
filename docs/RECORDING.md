@@ -75,11 +75,11 @@ and `secret` types the value of a variable of `needs` at a prompt.
 
 ## Scripts and recordings that do not exist
 
-A recording needs a server on the machine that records. These programs ran
-against a real server and have output in `expected.txt`, but no recording,
-because the server is large or needs a driver manager: `showcase/oracle`,
-`showcase/cassandra` and `showcase/odbc`. Their pages say so. A person who
-wants one writes a script like the ones above and records it.
+A recording needs a server on the machine that records. The program
+`showcase/oracle` ran against a real server and has output in `expected.txt`, but
+it has no recording yet, because its container is large and another session
+owned the stopped container of the release. Its page says so. A person who wants
+one writes a script like the ones above and records it.
 
 ## The player
 
