@@ -1,7 +1,6 @@
 ---
 title: dbimp, database/sql drivers for databases over HTTP
 description: Pure Go database/sql drivers for 28 databases that take queries over HTTP, plus five sister drivers. Standard library only, no cgo, with real recordings.
-template: splash
 ---
 
 dbimp is a Go module of `database/sql` drivers for databases that have no idiomatic Go driver and take queries over HTTP. Each driver is pure Go, uses the standard library and needs no cgo. The same drivers serve usql and dbtpl.
