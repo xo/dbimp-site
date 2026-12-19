@@ -1,5 +1,5 @@
 ---
-title: Trino and Presto Go driver (database/sql over HTTP)
+title: Trino and Presto
 description: Trino and Presto Go driver for database/sql. Pure Go, no cgo. One driver for both engines over HTTP, with transactions and session state. DSN and program.
 ---
 Trino and Presto are engines that run SQL over data that other systems hold. The `trino` driver is a pure Go `database/sql` driver that serves both of them over HTTP. It registers the one name `trino`.

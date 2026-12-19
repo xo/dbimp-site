@@ -1,5 +1,5 @@
 ---
-title: Amazon Athena Go driver (database/sql over HTTP)
+title: Amazon Athena
 description: Amazon Athena Go driver for database/sql. Pure Go, standard library only, no cgo. Runs SQL on data in S3 through the Athena JSON API, signed with AWS SigV4.
 ---
 Amazon Athena is a service that runs SQL over data in Amazon S3 and in the AWS Glue Data Catalog. The `athena` driver is a pure Go `database/sql` driver that uses its JSON API with HTTPS. It registers the one name `athena`.

@@ -1,5 +1,5 @@
 ---
-title: SQLite Go driver (database/sql, pure Go)
+title: SQLite
 description: SQLite Go driver for database/sql with no cgo, built for the browser build of usql. Not for production use. In memory databases, DSN and a program.
 ---
 SQLite is an embedded SQL database. The `sqlite3wasm` driver is a `database/sql` driver that needs no cgo. It embeds SQLite built for WebAssembly, and it registers the one name `sqlite3wasm`. It is a sister of dbimp, in the separate module `github.com/xo/sqlite3wasm`. It follows the conventions of [the dbimp family](/concepts/family/).

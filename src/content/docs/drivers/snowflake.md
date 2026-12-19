@@ -1,5 +1,5 @@
 ---
-title: Snowflake Go driver (database/sql over HTTP)
+title: Snowflake
 description: Snowflake Go driver for database/sql. Pure Go, standard library only, no cgo. Runs SQL over the Snowflake SQL REST API with a signed JWT. DSN and program.
 ---
 Snowflake is a hosted data warehouse. The `snowflake` driver is a pure Go `database/sql` driver that uses its SQL REST API, `/api/v2/statements`, with HTTPS and JSON. It registers the one name `snowflake`.

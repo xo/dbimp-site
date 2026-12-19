@@ -1,5 +1,5 @@
 ---
-title: Exasol Go driver (database/sql over a WebSocket)
+title: Exasol
 description: Exasol Go driver for database/sql. Pure Go, no cgo. It sends JSON messages over a WebSocket, not over HTTP, with transactions and prepared statements.
 ---
 Exasol is a database that takes its requests as JSON messages of a WebSocket. The `exasol` driver is a pure Go `database/sql` driver that speaks this API, and it registers the one name `exasol`. It does not use the HTTP request and response form that most drivers of dbimp use.

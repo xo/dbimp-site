@@ -1,5 +1,5 @@
 ---
-title: Databricks Go driver (database/sql over HTTP)
+title: Databricks
 description: Databricks Go driver for database/sql. Pure Go, standard library only, no cgo. Runs SQL on a warehouse through the Statement Execution API over HTTPS.
 ---
 Databricks is a hosted lakehouse, and a SQL warehouse of it answers SQL. The `databricks` driver is a pure Go `database/sql` driver that uses its SQL Statement Execution API, `/api/2.0/sql/statements`, with HTTPS and JSON. It registers the one name `databricks`.

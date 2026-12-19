@@ -1,5 +1,5 @@
 ---
-title: Oracle Database Go driver (database/sql, pure Go)
+title: Oracle Database
 description: Oracle Database Go driver for database/sql. Pure Go, no cgo, no Oracle client. A fork of go-ora in its own module. DSN, types, options and a program.
 ---
 Oracle Database is a commercial SQL database. The `oracle` driver is a pure Go `database/sql` driver, and it is a fork of the `v3` code of `sijms/go-ora`. It is a sister of dbimp, in the separate module `github.com/xo/oracle`. It follows the conventions of [the dbimp family](/concepts/family/) and stays outside dbimp because of its size and complexity. It registers the one name `oracle`.

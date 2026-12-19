@@ -10,15 +10,15 @@ Every page has two fields that matter for search and for agents:
 
 ```yaml
 ---
-title: ClickHouse Go driver (database/sql over HTTP)
+title: ClickHouse
 description: One sentence, at most 160 characters, with the facts that a reader looks for.
 ---
 ```
 
 - The title and the description of a page must differ from those of every other
   page. `scripts/check-dist.mjs` fails on a copy.
-- A driver title has the form `<Database> Go driver (database/sql over HTTP)`.
-  Starlight adds ` | dbimp`. A sister driver names what it is in the brackets.
+- A driver title is the name of the database and nothing else. Every driver is built the
+  same way, so the title does not say how. Starlight adds ` | dbimp`.
 - A description names `database/sql`, pure Go, HTTP and the database.
 - Do not add meta keywords.
 

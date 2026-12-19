@@ -1,5 +1,5 @@
 ---
-title: Alibaba Cloud Tablestore Go driver (database/sql over HTTP)
+title: Alibaba Cloud Tablestore
 description: Alibaba Cloud Tablestore Go driver for database/sql. Pure Go, no cgo. Runs SQL over HTTPS with protobuf and FlatBuffers written in this module.
 ---
 Tablestore is a hosted wide column store of Alibaba Cloud that has a SQL query API. The `tablestore` driver is a pure Go `database/sql` driver that calls this API over HTTPS. It registers the one name `tablestore`.

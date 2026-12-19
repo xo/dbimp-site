@@ -1,5 +1,5 @@
 ---
-title: InfluxDB Go driver (database/sql over HTTP)
+title: InfluxDB
 description: InfluxDB Go driver for database/sql. Pure Go, no cgo. Speaks SQL on InfluxDB 3 and InfluxQL on every release over HTTP. DSN, types, options and a program.
 ---
 InfluxDB is a time series database, and its major versions speak different query languages. The `influxdb` driver is a pure Go `database/sql` driver that sends SQL or InfluxQL over HTTP. It registers the one name `influxdb`.

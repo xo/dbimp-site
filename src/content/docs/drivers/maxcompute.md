@@ -1,5 +1,5 @@
 ---
-title: Alibaba Cloud MaxCompute Go driver (database/sql over HTTP)
+title: Alibaba Cloud MaxCompute
 description: Alibaba Cloud MaxCompute Go driver for database/sql. Pure Go, standard library only, no cgo. Runs SQL over the REST API with HTTPS and XML, signed.
 ---
 MaxCompute is a hosted data warehouse of Alibaba Cloud. The `maxcompute` driver is a pure Go `database/sql` driver that uses its REST API with HTTPS and XML. It registers the one name `maxcompute`.

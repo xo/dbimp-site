@@ -1,5 +1,5 @@
 ---
-title: libSQL and Turso Go driver (database/sql over HTTP)
+title: libSQL and Turso
 description: libSQL and Turso Go driver for database/sql. Pure Go, no cgo. Talks Hrana over HTTP to sqld and Turso Cloud, with transactions. DSN, types and a program.
 ---
 libSQL is a fork of SQLite by Turso. Its server `sqld`, and the service Turso Cloud, serve a libSQL database over the Hrana protocol on HTTP. The `libsql` driver is a pure Go `database/sql` driver for them, and it registers the one name `libsql`.

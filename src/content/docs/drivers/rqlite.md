@@ -1,5 +1,5 @@
 ---
-title: rqlite Go driver (database/sql over HTTP)
+title: rqlite
 description: rqlite Go driver for database/sql. Pure Go, standard library only, no cgo. Sends SQLite statements to any node of an rqlite cluster over HTTP.
 ---
 rqlite is a distributed database. Each node runs SQLite, and the nodes agree on each write through Raft. The `rqlite` driver is a pure Go `database/sql` driver that sends SQL to a node over HTTP, and it registers the one name `rqlite`.

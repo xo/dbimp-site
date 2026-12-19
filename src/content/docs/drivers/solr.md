@@ -1,5 +1,5 @@
 ---
-title: Apache Solr Go driver (database/sql over HTTP)
+title: Apache Solr
 description: Apache Solr Go driver for database/sql. Pure Go, standard library only, no cgo. Runs Parallel SQL on a Solr collection over HTTP, read only, with types.
 ---
 Apache Solr is a search server built on Apache Lucene. A collection holds documents, and Parallel SQL reads a collection as a table. The `solr` driver is a pure Go `database/sql` driver that sends SQL to a collection over HTTP. It registers the one name `solr`.

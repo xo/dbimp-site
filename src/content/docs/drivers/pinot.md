@@ -1,5 +1,5 @@
 ---
-title: Apache Pinot Go driver (database/sql over HTTP)
+title: Apache Pinot
 description: Apache Pinot Go driver for database/sql. Pure Go, standard library only, no cgo. Runs read only SQL on a Pinot Broker over HTTP. DSN, types and a program.
 ---
 Apache Pinot is a distributed database for analytics that takes SQL. The `pinot` driver is a pure Go `database/sql` driver that sends queries to a Pinot Broker over HTTP. It registers the one name `pinot`.

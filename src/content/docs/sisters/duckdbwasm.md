@@ -1,5 +1,5 @@
 ---
-title: DuckDB Go driver (database/sql, pure Go)
+title: DuckDB
 description: DuckDB Go driver for database/sql with no cgo, built for the browser build of usql. Not for production use. In memory databases, DSN and a program.
 ---
 DuckDB is an embedded analytical SQL database. The `duckdbwasm` driver is a `database/sql` driver that needs no cgo. It embeds DuckDB built for WebAssembly, and it registers the one name `duckdbwasm`. It is a sister of dbimp, in the separate module `github.com/xo/duckdbwasm`. It follows the conventions of [the dbimp family](/concepts/family/).

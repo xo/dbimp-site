@@ -1,5 +1,5 @@
 ---
-title: Apache Hive and Apache Impala Go driver (database/sql over HTTP)
+title: Apache Hive and Apache Impala
 description: Apache Hive and Impala Go driver for database/sql. Pure Go, no cgo. Speaks HiveServer2 Thrift over HTTP, written in this module. DSN, types and a program.
 ---
 Apache Hive is a SQL engine over Hadoop storage, and Apache Impala is a SQL engine over the same metastore. Both serve the Thrift service `TCLIService` of HiveServer2. The `hive` driver is a pure Go `database/sql` driver that speaks this service over HTTP, and it registers the one name `hive`. Impala is a flavor of it.

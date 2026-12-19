@@ -1,5 +1,5 @@
 ---
-title: OpenSearch Go driver (database/sql over HTTP)
+title: OpenSearch
 description: OpenSearch Go driver for database/sql. Pure Go, standard library only, no cgo. Runs read only SQL through the SQL plugin over HTTP. DSN, types, options.
 ---
 OpenSearch is a search engine with a document store. A query reaches it in the Query DSL, in PPL, or in SQL through the SQL plugin at `POST /_plugins/_sql`. The `opensearch` driver is a pure Go `database/sql` driver that sends SQL only, and it registers the one name `opensearch`.

@@ -1,5 +1,5 @@
 ---
-title: Neo4j Go driver (database/sql over HTTP)
+title: Neo4j
 description: Neo4j Go driver for database/sql. Pure Go, no cgo. Runs Cypher over the HTTP Query API, not Bolt. DSN, types, options, transactions and a program.
 ---
 Neo4j is a graph database, and its query language is Cypher. The `neo4j` driver is a pure Go `database/sql` driver that sends Cypher to the Query API of Neo4j over HTTP. It registers the one name `neo4j`.

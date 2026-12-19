@@ -1,5 +1,5 @@
 ---
-title: Apache Cassandra and ScyllaDB Go driver (database/sql)
+title: Apache Cassandra and ScyllaDB
 description: Apache Cassandra and ScyllaDB Go driver for database/sql. It wraps gocql v2, and keeps the options, types and errors of dbimp. DSN, options and a program.
 ---
 Apache Cassandra and ScyllaDB are databases with the query language CQL, which looks like SQL. The `cassandra` driver is a `database/sql` driver that wraps the Apache Cassandra Go driver, called gocql, and it registers the one name `cassandra`. It was `xo/cql` before. It is a sister of dbimp, in the separate module `github.com/xo/cassandra`, because it wraps gocql and so is not limited to the standard library. Read [the dbimp family](/concepts/family/) for the conventions that it follows.

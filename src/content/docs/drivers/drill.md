@@ -1,5 +1,5 @@
 ---
-title: Apache Drill Go driver (database/sql over HTTP)
+title: Apache Drill
 description: Apache Drill Go driver for database/sql. Pure Go, standard library only, no cgo. Reads files and stores in place with SQL over the Drill REST interface.
 ---
 Apache Drill is a SQL engine that queries files and other stores in place, with no schema that a person declares first. The `drill` driver is a pure Go `database/sql` driver that sends SQL to the REST interface of Drill, on port 8047. It registers the one name `drill`.

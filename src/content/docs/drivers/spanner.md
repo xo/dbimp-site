@@ -1,5 +1,5 @@
 ---
-title: Google Cloud Spanner Go driver (database/sql over HTTP)
+title: Google Cloud Spanner
 description: Google Cloud Spanner Go driver for database/sql. Pure Go, standard library only, no cgo. Runs GoogleSQL over the REST API, never gRPC, with transactions.
 ---
 Google Cloud Spanner is a hosted, distributed SQL database. The `spanner` driver is a pure Go `database/sql` driver that runs GoogleSQL over its REST API with HTTPS and JSON, and never over gRPC. It registers the one name `spanner`.

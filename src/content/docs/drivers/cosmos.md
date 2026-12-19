@@ -1,5 +1,5 @@
 ---
-title: Azure Cosmos DB Go driver (database/sql over HTTP)
+title: Azure Cosmos DB
 description: Azure Cosmos DB Go driver for database/sql. Pure Go, standard library only, no cgo. Reads documents of the API for NoSQL with SQL over HTTPS. DSN and options.
 ---
 Azure Cosmos DB with the API for NoSQL is a document database that takes a query as SQL. The `cosmos` driver is a pure Go `database/sql` driver that sends a query to the documents of one container over HTTPS. It registers the one name `cosmos`.

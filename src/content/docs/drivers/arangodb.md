@@ -1,5 +1,5 @@
 ---
-title: ArangoDB Go driver (database/sql over HTTP)
+title: ArangoDB
 description: ArangoDB Go driver for database/sql. Pure Go, standard library only, no cgo. Runs AQL over the HTTP cursor API, with transactions. DSN, types and a program.
 ---
 ArangoDB is a database for documents and graphs, and its query language is AQL. The `arangodb` driver is a pure Go `database/sql` driver that runs AQL over the cursor API of HTTP. It registers the one name `arangodb`.

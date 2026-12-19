@@ -1,5 +1,5 @@
 ---
-title: ODBC Go driver (database/sql, no cgo)
+title: ODBC
 description: ODBC Go driver for database/sql with no cgo. It loads the ODBC driver manager at run time with purego. DSN, types, options and a program that runs.
 ---
 ODBC is a standard way for a program to talk to a database. The `odbc` driver is a `database/sql` driver for it, and the Go code needs no cgo and no C compiler. It registers the one name `odbc`. It is a sister of dbimp, in the separate module `github.com/xo/odbc`, and it follows the conventions of [the dbimp family](/concepts/family/). It loads the ODBC driver manager of the machine at run time with `purego`. So the machine must have a driver manager and the ODBC driver of your database.

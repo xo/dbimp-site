@@ -1,5 +1,5 @@
 ---
-title: Amazon DynamoDB Go driver (database/sql over HTTP)
+title: Amazon DynamoDB
 description: Amazon DynamoDB Go driver for database/sql. Pure Go, standard library only, no cgo. Runs PartiQL through ExecuteStatement over HTTP. DSN, types, options.
 ---
 Amazon DynamoDB is a store of items. An item is a map of attributes, and each table has a key of one or two attributes. The `dynamodb` driver is a pure Go `database/sql` driver that runs PartiQL, a dialect like SQL, over HTTP. It registers the one name `dynamodb`.

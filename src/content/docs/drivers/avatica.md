@@ -1,5 +1,5 @@
 ---
-title: Apache Phoenix and Calcite Avatica Go driver (database/sql over HTTP)
+title: Apache Phoenix and Calcite Avatica
 description: Apache Phoenix and Calcite Avatica Go driver for database/sql. Pure Go, no cgo. Carries JDBC calls over HTTP and JSON to an Avatica server. DSN and program.
 ---
 Avatica is a wire protocol and not a database. A client sends JDBC calls to an Avatica server over HTTP, and the server runs them on the database behind it. The `avatica` driver is a pure Go `database/sql` driver that serves the standalone Avatica server and the Apache Phoenix Query Server, over JSON. It registers the one name `avatica`.

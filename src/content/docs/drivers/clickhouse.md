@@ -1,5 +1,5 @@
 ---
-title: ClickHouse Go driver (database/sql over HTTP)
+title: ClickHouse
 description: ClickHouse Go driver for database/sql. Pure Go, standard library only, no cgo. It queries ClickHouse over HTTP. DSN, types, options and a program that runs.
 ---
 ClickHouse is a column store for analytics. A table has an engine, and the engine `MergeTree` keeps rows sorted by the key `ORDER BY`. The `clickhouse` driver is a pure Go `database/sql` driver that uses the HTTP interface of the server, on port 8123. It registers the one name `clickhouse`.

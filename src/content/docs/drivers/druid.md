@@ -1,5 +1,5 @@
 ---
-title: Apache Druid Go driver (database/sql over HTTP)
+title: Apache Druid
 description: Apache Druid Go driver for database/sql. Pure Go, standard library only, no cgo. Reads data with SQL over HTTP, with typed parameters and cancel by id.
 ---
 Apache Druid is a column store for analytics. A table is a datasource, and each row has the timestamp `__time`. The `druid` driver is a pure Go `database/sql` driver that sends SQL to the Router or the Broker over HTTP. It registers the one name `druid`.

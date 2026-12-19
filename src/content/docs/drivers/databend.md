@@ -1,5 +1,5 @@
 ---
-title: Databend Go driver (database/sql over HTTP)
+title: Databend
 description: Databend Go driver for database/sql. Pure Go, standard library only, no cgo. Runs SQL over the Databend HTTP query API, with sessions and transactions.
 ---
 Databend is a data warehouse with a dialect of SQL. The `databend` driver is a pure Go `database/sql` driver that uses the query API of Databend over HTTP. It registers the one name `databend`.

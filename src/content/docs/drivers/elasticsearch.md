@@ -1,5 +1,5 @@
 ---
-title: Elasticsearch Go driver (database/sql over HTTP)
+title: Elasticsearch
 description: Elasticsearch Go driver for database/sql. Pure Go, standard library only, no cgo. Runs read only SQL through POST /_sql over HTTP. DSN, types, options.
 ---
 Elasticsearch is a search engine with a document store. A query reaches it in the Query DSL, in ES|QL, or in SQL through `POST /_sql`. The `elasticsearch` driver is a pure Go `database/sql` driver that sends SQL only, and it registers the one name `elasticsearch`.

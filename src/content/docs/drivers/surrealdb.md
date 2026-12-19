@@ -1,5 +1,5 @@
 ---
-title: SurrealDB Go driver (database/sql over HTTP)
+title: SurrealDB
 description: SurrealDB Go driver for database/sql. Pure Go, standard library only, no cgo. Runs SurrealQL over HTTP. DSN with namespace and database, types, a program.
 ---
 SurrealDB is a database with the query language SurrealQL. The `surrealdb` driver is a pure Go `database/sql` driver that sends SurrealQL to the server over HTTP. It registers the one name `surrealdb`.
