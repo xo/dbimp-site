@@ -19,7 +19,7 @@ The program reads the DSN from the environment variable `DATABEND_DSN` and opens
 ## What is special about Databend
 
 - The server binds the arguments. A positional argument fills each `?` in order, and `sql.Named("k", v)` fills `:k`.
-- Every value arrives as text, and the driver decodes it by the type of its column. This includes an array, a map and a tuple.
+- By default, every value arrives as text, and the driver decodes it by the type of its column. This includes an array, a map and a tuple. With the DSN key `encoding=arrow`, a result arrives in Apache Arrow, a binary format for columns.
 - A result arrives one page at a time. When the context ends, or when you close the rows early, the driver kills the query on the server.
 - A transaction and the effect of `SET` and `USE` live in the session of the connection.
 - A DDL statement commits the transaction that is open.

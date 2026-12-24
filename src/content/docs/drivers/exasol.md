@@ -20,6 +20,7 @@ The program reads the DSN from the environment variable `EXASOL_DSN` and opens i
 
 - Each connection is one WebSocket. The driver sends each statement as one JSON text message on it, and reads the answer as one JSON message.
 - The connection uses TLS. It rejects a certificate that is not valid, unless the DSN has `validateservercertificate=false`, which a test server needs. A typical form is `exasol://sys:exasol@localhost:8563?validateservercertificate=false`.
+- The DSN key `protocol` names the version of the WebSocket API that the driver asks for, from 3 to 5. The default is 3.
 - The messages are compressed with zlib unless the DSN has `compression=false`.
 - A query reads its rows with the command `fetch`, by the handle of the result set, about one MiB at a time.
 - The server binds the arguments of a statement, which the driver prepares for it. The parameters are positional, and a named parameter is refused.
