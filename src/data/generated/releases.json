@@ -1,6 +1,20 @@
 {
     "releases": [
         {
+            "tag": "v0.28.0",
+            "name": "v0.28.0",
+            "date": "2026-12-18",
+            "body": "This release adds writes to three drivers and fixes the build for 32-bit targets.\n\n## New\n\n- The `elasticsearch`, `opensearch` and `solr` drivers run `INSERT`, `UPDATE` and `DELETE` on one document. The table is the index or the collection. The `WHERE` is one condition on the id, which is `_id` for Elasticsearch and OpenSearch and the unique key for Solr. `RowsAffected` counts documents. See D243.\n- Elasticsearch and OpenSearch send `refresh=true`, so a `SELECT` after a write sees it. An `INSERT` into an index that does not exist fails with HTTP 404 and does not create the index.\n- Solr uses document versions, so a missing document gives 0 rows and no error. An `UPDATE` fails on a collection that has a field that an atomic update would drop.\n\n## Fixed\n\n- The package `arrow` did not build for `GOARCH=arm` or `386`, so `usql` could not build for 32-bit arm. It builds now, and the workflow builds for both targets.\n- A bad Arrow stream could make the reader panic on a 32-bit target. The reader now returns `ErrInvalid`.\n\n## Changed\n\n- A failed integration job no longer fails the workflow of this repository. Unit and Lint still do.\n- D241 and D242 are decided. D243 is proposed.",
+            "url": "https://github.com/xo/dbimp/releases/tag/v0.28.0"
+        },
+        {
+            "tag": "v0.27.2",
+            "name": "v0.27.2",
+            "date": "2026-12-18",
+            "body": "This release adds two features and fixes two flaky tests.\n\n## New\n\n- Databend can read results in Arrow. Set the DSN key `encoding=arrow`. JSON stays the default. The reader is in the new package `github.com/xo/dbimp/arrow`, so a program that does not use it does not link it (D239 and D241).\n- The Cosmos DB driver runs `INSERT`, `UPDATE` and `DELETE` statements. The parser is `dbimp.ParseWrite` in the root package (D242).\n- The Exasol key `protocol` now defaults to 3 (D240).\n\n## Fixed\n\n- If the context ends while the driver reads a response, the error now wraps `context.Canceled` or `context.DeadlineExceeded`. Before, it could be \"use of closed network connection\".\n- The `TestCancel` tests of Pinot and Druid no longer depend on timing.\n- The Cosmos write integration test accepts the result of older emulators.",
+            "url": "https://github.com/xo/dbimp/releases/tag/v0.27.2"
+        },
+        {
             "tag": "v0.27.1",
             "name": "v0.27.1",
             "date": "2026-12-14",

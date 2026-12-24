@@ -1,6 +1,6 @@
 ---
 title: Alibaba Cloud Tablestore
-description: Alibaba Cloud Tablestore Go driver for database/sql. Pure Go, no cgo. Runs SQL over HTTPS with protobuf and FlatBuffers written in this module.
+description: Alibaba Cloud Tablestore driver for database/sql. Pure Go, no cgo. Runs SQL over HTTPS with protobuf and FlatBuffers written in this module.
 ---
 Tablestore is a hosted wide column store of Alibaba Cloud that has a SQL query API. The `tablestore` driver is a pure Go `database/sql` driver that calls this API over HTTPS. It registers the one name `tablestore`.
 
@@ -29,6 +29,6 @@ The program reads the DSN from the environment variable `TABLESTORE_DSN` and ope
 
 - [Alibaba Cloud MaxCompute](/drivers/maxcompute/): a hosted warehouse of the same company.
 - [Amazon DynamoDB](/drivers/dynamodb/): a store of items with PartiQL.
-- [Azure Cosmos DB](/drivers/cosmos/): another hosted store, and it reads only.
+- [Azure Cosmos DB](/drivers/cosmos/): another hosted store, for documents.
 
 Next: [Apache Hive and Apache Impala](/drivers/hive/)

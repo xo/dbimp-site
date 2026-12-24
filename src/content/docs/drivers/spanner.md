@@ -1,6 +1,6 @@
 ---
 title: Google Cloud Spanner
-description: Google Cloud Spanner Go driver for database/sql. Pure Go, standard library only, no cgo. Runs GoogleSQL over the REST API, never gRPC, with transactions.
+description: Google Cloud Spanner driver for database/sql. Pure Go, standard library only, no cgo. Runs GoogleSQL over the REST API, never gRPC, with transactions.
 ---
 Google Cloud Spanner is a hosted, distributed SQL database. The `spanner` driver is a pure Go `database/sql` driver that runs GoogleSQL over its REST API with HTTPS and JSON, and never over gRPC. It registers the one name `spanner`.
 
@@ -28,7 +28,7 @@ The program reads the DSN from the environment variable `SPANNER_DSN` and opens 
 ## Related drivers
 
 - [Google BigQuery](/drivers/bigquery/): also GoogleSQL, with no transactions.
-- [Azure Cosmos DB](/drivers/cosmos/): another hosted database, and it reads only.
+- [Azure Cosmos DB](/drivers/cosmos/): another hosted database, for documents.
 - [Exasol](/drivers/exasol/): SQL with transactions, over a WebSocket.
 
 Next: [Exasol](/drivers/exasol/)

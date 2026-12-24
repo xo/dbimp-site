@@ -1,6 +1,6 @@
 ---
 title: ArangoDB
-description: ArangoDB Go driver for database/sql. Pure Go, standard library only, no cgo. Runs AQL over the HTTP cursor API, with transactions. DSN, types and a program.
+description: ArangoDB driver for database/sql. Pure Go, standard library only, no cgo. Runs AQL over the HTTP cursor API, with transactions. DSN, types and a program.
 ---
 ArangoDB is a database for documents and graphs, and its query language is AQL. The `arangodb` driver is a pure Go `database/sql` driver that runs AQL over the cursor API of HTTP. It registers the one name `arangodb`.
 
@@ -30,6 +30,6 @@ The program reads the DSN from the environment variable `ARANGODB_DSN` and opens
 
 - [Neo4j](/drivers/neo4j/): a graph database with Cypher.
 - [Couchbase](/drivers/couchbase/): documents with SQL++.
-- [Azure Cosmos DB](/drivers/cosmos/): documents, and the driver reads only.
+- [Azure Cosmos DB](/drivers/cosmos/): documents with SQL.
 
 Next: [Databend](/drivers/databend/)

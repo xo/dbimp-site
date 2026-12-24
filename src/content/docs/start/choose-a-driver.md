@@ -1,6 +1,6 @@
 ---
 title: Choose a driver
-description: Find the dbimp driver for your database. Each Go driver is named for its database, and this page groups them by kind of database and says what needs an account.
+description: Find the dbimp driver for your database. Each driver is named for its database, and this page groups them by kind of database and says what needs an account.
 sidebar:
   order: 3
 ---

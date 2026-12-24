@@ -1,6 +1,6 @@
 ---
 title: Amazon DynamoDB
-description: Amazon DynamoDB Go driver for database/sql. Pure Go, standard library only, no cgo. Runs PartiQL through ExecuteStatement over HTTP. DSN, types, options.
+description: Amazon DynamoDB driver for database/sql. Pure Go, standard library only, no cgo. Runs PartiQL through ExecuteStatement over HTTP. DSN, types, options.
 ---
 Amazon DynamoDB is a store of items. An item is a map of attributes, and each table has a key of one or two attributes. The `dynamodb` driver is a pure Go `database/sql` driver that runs PartiQL, a dialect like SQL, over HTTP. It registers the one name `dynamodb`.
 
@@ -28,7 +28,7 @@ The program reads the DSN from the environment variable `DYNAMODB_DSN` and opens
 
 ## Related drivers
 
-- [Azure Cosmos DB](/drivers/cosmos/): another cloud store of documents, and it reads only.
+- [Azure Cosmos DB](/drivers/cosmos/): another cloud store of documents.
 - [Amazon Athena](/drivers/athena/): an AWS service that runs SQL over S3.
 - [Elasticsearch](/drivers/elasticsearch/): a document store with SQL.
 

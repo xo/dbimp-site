@@ -16,7 +16,7 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
   - oracle has no one sentence summary in its package comment, no table of
     `database/sql/driver` interfaces, and no statement about transactions. The
     page leaves the transactions line out.
-  - cassandra and odbc have no list of features in their READMEs.
+  - cassandra has no list of features in its README.
   - sqlite3wasm and duckdbwasm have a table of DSN keys in their READMEs, and
     `cmd/gen` does not read it yet. It reads the DSN from the example line.
   - The kind of each type is in the type table of odbc only.
@@ -61,17 +61,13 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 - W14. Record a showcase of duckdbwasm. Add a page `/showcase/duckdb/` with a
   program in `tutorials/showcase/duckdb`, a recording, a link from the showcase
   index and a link from the page of the duckdbwasm driver, like the SQLite one.
-- W18. Record every script again for dbimp v0.27.1. `recordings/dbimp-version`
-  holds `v0.26.2`, and `src/data/generated/dbimp-version` holds `v0.27.1`, so
+- W18. Record every script again for dbimp v0.28.0. `recordings/dbimp-version`
+  holds `v0.26.2`, and `src/data/generated/dbimp-version` holds `v0.28.0`, so
   `cmd/record` stops until the file is changed. Start the servers that the
   scripts need, write the new version to `recordings/dbimp-version`, and run
   `bash scripts/record.sh -all`. The recordings of `cassandra` and `odbc` ran
-  with v0.26.2 of dbimp. The programs of `tutorials/` printed their
-  `expected.txt` with v0.27.1.
-- W19. `src/data/generated/dbrun.json` names `cosmos-EN20261019`, and `dbrun
-list all` names `cosmos-EN20261123`. Make the file again with `go run
-./cmd/gen -dbmeta ../dbmeta` from a current checkout of dbmeta, and read the
-  diff. The programs of W7 ran on `dynamodb-3.3.2` and `cosmos-EN20261123`.
+  with v0.26.2 of dbimp. The programs of `tutorials/` that need a server printed
+  their `expected.txt` with v0.27.1.
 - W20. The generator does not read the TLS keys `tls_ca`, `tls_server_name` and
   `tls_skip_verify` (D238 of dbimp), so the four pages hold them as a bullet of
   text. Ask the dbimp maintainers to put them in the package comment or the
@@ -79,6 +75,11 @@ list all` names `cosmos-EN20261123`. Make the file again with `go run
 
 ## Done
 
+- W22. Done 2026-12-25. The site follows dbimp v0.28.0, oracle v0.4.6 and odbc
+  v0.4.3. The pages of cosmos, elasticsearch, opensearch and solr say how each
+  driver writes. The descriptions say "driver" and not "Go driver". The programs
+  that need a server did not run again. See W18.
+- W19. Done 2026-12-25. `dbrun.json` comes from dbmeta v0.55.11.
 - W21. Done 2026-12-25. The site follows sqlite3wasm v0.2.1 and duckdbwasm
   v0.3.2: `tutorials/go.mod`, the generated data, the two driver pages and the
   family page. `cmd/gen` now reads the list of features from their READMEs.

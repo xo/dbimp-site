@@ -1,5 +1,5 @@
 {
-    "dbmeta": "v0.54.1",
+    "dbmeta": "v0.55.11",
     "drivers": {
         "arangodb": {
             "env": "ARANGODB_DSN",
@@ -21,13 +21,13 @@
             "products": [
                 {
                     "product": "avatica",
-                    "release": "avatica-1.29.0",
+                    "release": "avatica-1.30.0",
                     "kind": "container",
                     "tier": "verified",
                     "scheme": "avatica",
                     "releases": [
-                        "avatica-1.28.0",
-                        "avatica-1.29.0"
+                        "avatica-1.29.0",
+                        "avatica-1.30.0"
                     ]
                 },
                 {
@@ -113,12 +113,12 @@
             "products": [
                 {
                     "product": "cosmos",
-                    "release": "cosmos-EN20261019",
+                    "release": "cosmos-EN20261123",
                     "kind": "container",
                     "tier": "staged",
                     "scheme": "cosmos",
                     "releases": [
-                        "cosmos-EN20261019"
+                        "cosmos-EN20261123"
                     ]
                 }
             ]
@@ -128,14 +128,14 @@
             "products": [
                 {
                     "product": "couchbase",
-                    "release": "couchbase-8.0.3",
+                    "release": "couchbase-8.0.4",
                     "kind": "container",
                     "tier": "verified",
                     "scheme": "couchbase",
                     "releases": [
                         "couchbase-7.2.9",
-                        "couchbase-7.6.12",
-                        "couchbase-8.0.3"
+                        "couchbase-7.6.13",
+                        "couchbase-8.0.4"
                     ]
                 }
             ]
@@ -145,13 +145,13 @@
             "products": [
                 {
                     "product": "databend",
-                    "release": "databend-1.2.954",
+                    "release": "databend-1.2.976",
                     "kind": "container",
                     "tier": "verified",
                     "scheme": "databend",
                     "releases": [
                         "databend-1.2.881",
-                        "databend-1.2.954"
+                        "databend-1.2.976"
                     ]
                 }
             ]
@@ -215,8 +215,8 @@
                     "tier": "verified",
                     "scheme": "elasticsearch",
                     "releases": [
-                        "elasticsearch-8.19.23",
-                        "elasticsearch-9.4.8",
+                        "elasticsearch-8.19.26",
+                        "elasticsearch-9.4.10",
                         "elasticsearch-9.5.7"
                     ]
                 }
@@ -270,18 +270,18 @@
             "products": [
                 {
                     "product": "influxdb",
-                    "release": "influxdb-3.12.1",
+                    "release": "influxdb-3.12.3",
                     "kind": "container",
                     "tier": "verified",
                     "scheme": "influxdb",
                     "releases": [
                         "influxdb-1.11.8",
-                        "influxdb-1.13.1",
-                        "influxdb-2.8.0",
+                        "influxdb-1.13.2",
                         "influxdb-2.9.1",
+                        "influxdb-2.10.3",
                         "influxdb-3.10.6",
-                        "influxdb-3.11.7",
-                        "influxdb-3.12.1"
+                        "influxdb-3.11.10",
+                        "influxdb-3.12.3"
                     ]
                 }
             ]
@@ -306,13 +306,13 @@
             "products": [
                 {
                     "product": "neo4j",
-                    "release": "neo4j-2026.10.2",
+                    "release": "neo4j-2026.11.0",
                     "kind": "container",
                     "tier": "verified",
                     "scheme": "neo4j",
                     "releases": [
-                        "neo4j-5.26.34",
-                        "neo4j-2026.10.2"
+                        "neo4j-5.26.35",
+                        "neo4j-2026.11.0"
                     ]
                 }
             ]
@@ -418,7 +418,7 @@
                     "tier": "verified",
                     "scheme": "opensearch",
                     "releases": [
-                        "opensearch-2.19.7",
+                        "opensearch-2.19.8",
                         "opensearch-3.9.0",
                         "opensearch-3.10.1"
                     ]
@@ -453,13 +453,13 @@
             "products": [
                 {
                     "product": "pinot",
-                    "release": "pinot-1.5.1",
+                    "release": "pinot-1.6.0",
                     "kind": "container",
                     "tier": "staged",
                     "scheme": "pinot",
                     "releases": [
-                        "pinot-1.4.0",
-                        "pinot-1.5.1"
+                        "pinot-1.5.1",
+                        "pinot-1.6.0"
                     ]
                 }
             ]
@@ -469,14 +469,14 @@
             "products": [
                 {
                     "product": "rqlite",
-                    "release": "rqlite-10.8.0",
+                    "release": "rqlite-10.10.0",
                     "kind": "container",
                     "tier": "verified",
                     "scheme": "rqlite",
                     "releases": [
                         "rqlite-9.4.5",
-                        "rqlite-10.6.3",
-                        "rqlite-10.8.0"
+                        "rqlite-10.6.6",
+                        "rqlite-10.10.0"
                     ]
                 }
             ]
@@ -504,12 +504,12 @@
             "products": [
                 {
                     "product": "spanneremulator",
-                    "release": "spanneremulator-1.5.59",
+                    "release": "spanneremulator-1.5.61",
                     "kind": "container",
                     "tier": "staged",
                     "scheme": "spanner",
                     "releases": [
-                        "spanneremulator-1.5.59"
+                        "spanneremulator-1.5.61"
                     ]
                 },
                 {
@@ -529,16 +529,16 @@
             "products": [
                 {
                     "product": "surrealdb",
-                    "release": "surrealdb-4.0.1",
+                    "release": "surrealdb-4.1.0",
                     "kind": "container",
                     "tier": "verified",
                     "scheme": "surrealdb",
                     "releases": [
                         "surrealdb-2.7.0",
                         "surrealdb-3.1.6",
-                        "surrealdb-3.2.6",
-                        "surrealdb-3.3.4",
-                        "surrealdb-4.0.1"
+                        "surrealdb-3.2.7",
+                        "surrealdb-3.3.5",
+                        "surrealdb-4.1.0"
                     ]
                 }
             ]

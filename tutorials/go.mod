@@ -5,10 +5,10 @@ go 1.27.4
 require (
 	github.com/cockroachdb/apd/v3 v3.2.3
 	github.com/xo/cassandra v0.3.0
-	github.com/xo/dbimp v0.27.1
+	github.com/xo/dbimp v0.28.0
 	github.com/xo/duckdbwasm v0.3.2
-	github.com/xo/odbc v0.4.2
-	github.com/xo/oracle v0.4.4
+	github.com/xo/odbc v0.4.3
+	github.com/xo/oracle v0.4.6
 	github.com/xo/sqlite3wasm v0.2.1
 )
 

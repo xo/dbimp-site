@@ -1,6 +1,6 @@
 ---
 title: Google BigQuery
-description: Google BigQuery Go driver for database/sql. Pure Go, standard library only, no cgo. Runs GoogleSQL over the BigQuery REST API with a service account key.
+description: Google BigQuery driver for database/sql. Pure Go, standard library only, no cgo. Runs GoogleSQL over the BigQuery REST API with a service account key.
 ---
 Google BigQuery is a hosted data warehouse. The `bigquery` driver is a pure Go `database/sql` driver that runs GoogleSQL through its REST API, `POST /bigquery/v2/projects/{project}/queries`, with HTTPS and JSON. It registers the one name `bigquery`.
 

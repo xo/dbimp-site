@@ -1,6 +1,6 @@
 ---
 title: Couchbase
-description: Couchbase Go driver for database/sql. Pure Go, no cgo. Runs SQL++ (N1QL) on the Couchbase query service over HTTP. DSN, types, options and a program.
+description: Couchbase driver for database/sql. Pure Go, no cgo. Runs SQL++ (N1QL) on the Couchbase query service over HTTP. DSN, types, options and a program.
 ---
 Couchbase Server is a database that has a query service, and the query service runs SQL++, which Couchbase also calls N1QL. The `couchbase` driver is a pure Go `database/sql` driver that sends SQL++ to that service over HTTP. It registers the one name `couchbase`, and it replaces the older `xo/n1ql` driver.
 
@@ -28,6 +28,6 @@ The program reads the DSN from the environment variable `COUCHBASE_DSN` and open
 
 - [SurrealDB](/drivers/surrealdb/): also a document database, and it has no transactions in this driver.
 - [ArangoDB](/drivers/arangodb/): documents and graphs, with AQL in place of SQL++.
-- [Azure Cosmos DB](/drivers/cosmos/): JSON documents, and the driver reads only.
+- [Azure Cosmos DB](/drivers/cosmos/): JSON documents with SQL.
 
 Next: [SurrealDB](/drivers/surrealdb/)
