@@ -8879,24 +8879,34 @@
         {
             "name": "sqlite3wasm",
             "database": "SQLite, in pure Go",
-            "first": "v0.1.1",
+            "first": "v0.2.1",
             "summary": "Package sqlite3wasm is a database/sql driver for SQLite that needs no cgo.",
-            "dsn": "sqlite3wasm:northwind.db?pragma=foreign_keys(0)",
+            "dsn": "sqlite3wasm:northwind.db?pragma=foreign_keys(0)&pragma=cache_size(-4000)",
             "open": "db, err := sql.Open(\"sqlite3wasm\", \":memory:\")",
             "options": null,
             "transactions": true,
             "sister": true,
             "module": "github.com/xo/sqlite3wasm",
-            "moduleVersion": "v0.1.1",
+            "moduleVersion": "v0.2.1",
             "requirements": "The only dependency is wazero, and a browser build does not link it. You need neither zig nor a C compiler. The built module is in the repository.",
+            "features": [
+                "Transactions. SQLite has one isolation level, serializable. A read-only transaction refuses a statement that writes.",
+                "Pragmas. The DSN key `pragma` runs a pragma on each new connection.",
+                "Preload. `Preload` gives a named database its starting content.",
+                "A loader and a saver. `SetLoader` and `SetSaver` read a named database from a store, and write it back when it changed.",
+                "Serialize. `Conn.Serialize` and `Conn.Deserialize` move a whole database as bytes.",
+                "Cancellation. A context that ends stops a long statement, in a browser too.",
+                "The browser build. A program built with `GOOS=js GOARCH=wasm` fetches the module and runs it in the WebAssembly engine of the browser.",
+                "TinyGo. The package builds with TinyGo."
+            ],
             "sources": [
                 {
                     "label": "README.md",
-                    "url": "https://github.com/xo/sqlite3wasm/blob/v0.1.1/README.md"
+                    "url": "https://github.com/xo/sqlite3wasm/blob/v0.2.1/README.md"
                 },
                 {
                     "label": "docs/INTERFACES.md",
-                    "url": "https://github.com/xo/sqlite3wasm/blob/v0.1.1/docs/INTERFACES.md"
+                    "url": "https://github.com/xo/sqlite3wasm/blob/v0.2.1/docs/INTERFACES.md"
                 }
             ],
             "types": [
@@ -9042,24 +9052,35 @@
         {
             "name": "duckdbwasm",
             "database": "DuckDB, in pure Go",
-            "first": "v0.1.0",
+            "first": "v0.3.2",
             "summary": "Package duckdbwasm is a database/sql driver for DuckDB that needs no cgo.",
-            "dsn": "duckdbwasm:tutorial?default_order=desc",
+            "dsn": "duckdbwasm:tutorial?default_order=desc&memory_limit=256MB",
             "open": "db, err := sql.Open(\"duckdbwasm\", \"\")",
             "options": null,
             "transactions": true,
             "sister": true,
             "module": "github.com/xo/duckdbwasm",
-            "moduleVersion": "v0.1.0",
+            "moduleVersion": "v0.3.2",
             "requirements": "The only dependency is wazero, and a browser build does not link it. You need neither zig nor a C compiler. The built module is in the repository.",
+            "features": [
+                "Transactions. DuckDB has one isolation level, snapshot. A read-only transaction refuses a statement that writes.",
+                "Configuration options. Each key of the DSN sets a configuration option of DuckDB.",
+                "A loader and a saver. `SetLoader` and `SetSaver` read a database file from a store, and write it back when it changed.",
+                "SQLite files. The loader can give a SQLite file, which DuckDB opens read only.",
+                "JSON and Parquet. The module holds the extensions `json` and `parquet`.",
+                "More than one statement in a query. The arguments bind to the last one.",
+                "Cancellation. A context that ends stops a long statement, in a browser too.",
+                "The browser build. A program built with `GOOS=js GOARCH=wasm` fetches the module and runs it in the WebAssembly engine of the browser.",
+                "TinyGo. The package builds with TinyGo."
+            ],
             "sources": [
                 {
                     "label": "README.md",
-                    "url": "https://github.com/xo/duckdbwasm/blob/v0.1.0/README.md"
+                    "url": "https://github.com/xo/duckdbwasm/blob/v0.3.2/README.md"
                 },
                 {
                     "label": "docs/INTERFACES.md",
-                    "url": "https://github.com/xo/duckdbwasm/blob/v0.1.0/docs/INTERFACES.md"
+                    "url": "https://github.com/xo/duckdbwasm/blob/v0.3.2/docs/INTERFACES.md"
                 }
             ],
             "types": [

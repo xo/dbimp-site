@@ -58,10 +58,12 @@ func TestTransactions(t *testing.T) {
 
 func TestReadmeFeatures(t *testing.T) {
 	t.Parallel()
-	text := "# x\n\n## Features\n\n- One thing\n  that goes on.\n- Two with [a link](https://example.com).\n\n## Next\n"
 	want := []string{"One thing that goes on.", "Two with a link."}
-	if got := readmeFeatures(text); !slices.Equal(got, want) {
-		t.Errorf("readmeFeatures = %q, want %q", got, want)
+	for _, level := range []string{"#", "##"} {
+		text := "# x\n\n" + level + " Features\n\n- One thing\n  that goes on.\n- Two with [a link](https://example.com).\n\n" + level + " Next\n\n- Not a feature.\n"
+		if got := readmeFeatures(text); !slices.Equal(got, want) {
+			t.Errorf("readmeFeatures with the heading level %q = %q, want %q", level, got, want)
+		}
 	}
 }
 

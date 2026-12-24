@@ -63,7 +63,7 @@ var sisters = []sisterSpec{
 	},
 	{
 		Name: "sqlite3wasm", Database: "SQLite, in pure Go", Module: "github.com/xo/sqlite3wasm",
-		DSNAnchor: "the key `pragma` runs a pragma on each new connection:",
+		DSNAnchor: "so that a spelling mistake does not\ngo unseen. For example:",
 		TypesFile: "docs/INTERFACES.md", TypesHeader: "| SQLite | Go |",
 		Wire: 0, Kind: -1, GoType: 1, Scan: -1, Nullable: -1,
 		InterfacesFiles: []string{"docs/INTERFACES.md"},
@@ -71,7 +71,7 @@ var sisters = []sisterSpec{
 	},
 	{
 		Name: "duckdbwasm", Database: "DuckDB, in pure Go", Module: "github.com/xo/duckdbwasm",
-		DSNAnchor: "Each key of the query is a\nconfiguration option of DuckDB:",
+		DSNAnchor: "hold, such as `TimeZone`, fails too. For example:",
 		TypesFile: "docs/INTERFACES.md", TypesHeader: "| DuckDB | Go |",
 		Wire: 0, Kind: -1, GoType: 1, Scan: -1, Nullable: -1,
 		InterfacesFiles: []string{"docs/INTERFACES.md"},
@@ -340,9 +340,13 @@ func readmeRequirements(text string) string {
 	return ""
 }
 
-// readmeFeatures returns the items of the list in the section Features.
+// readmeFeatures returns the items of the list in the section Features, which
+// is a heading of the first or the second level.
 func readmeFeatures(text string) []string {
-	s := section(text, "## Features")
+	s := section(text, "# Features")
+	if s == "" {
+		s = section(text, "## Features")
+	}
 	var out []string
 	for line := range strings.SplitSeq(s, "\n") {
 		switch {

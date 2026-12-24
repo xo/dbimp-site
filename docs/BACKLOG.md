@@ -17,8 +17,8 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
     `database/sql/driver` interfaces, and no statement about transactions. The
     page leaves the transactions line out.
   - cassandra and odbc have no list of features in their READMEs.
-  - sqlite3wasm has no table of interfaces and no list of features, and its DSN
-    is read from one example line.
+  - sqlite3wasm and duckdbwasm have a table of DSN keys in their READMEs, and
+    `cmd/gen` does not read it yet. It reads the DSN from the example line.
   - The kind of each type is in the type table of odbc only.
 
   Requested on 2026-12-14.
@@ -79,6 +79,9 @@ list all` names `cosmos-EN20261123`. Make the file again with `go run
 
 ## Done
 
+- W21. Done 2026-12-25. The site follows sqlite3wasm v0.2.1 and duckdbwasm
+  v0.3.2: `tutorials/go.mod`, the generated data, the two driver pages and the
+  family page. `cmd/gen` now reads the list of features from their READMEs.
 - W7. Done 2026-12-14. The programs of `drivers/dynamodb` and `drivers/cosmos`
   make what they need. The DynamoDB program makes a table with `CreateTable`,
   signed with `dbimp.SignV4`, and deletes it at the end. The Cosmos DB program
