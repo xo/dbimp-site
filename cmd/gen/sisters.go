@@ -155,7 +155,7 @@ func readSister(mod module, s sisterSpec) (Driver, error) {
 			if err != nil {
 				return d, err
 			}
-			d.Options = append(d.Options, Option{Name: f.Name, Signature: sig, Doc: firstSentence(f.Doc)})
+			d.Options = append(d.Options, Option{Name: f.Name, Signature: sig, Doc: optionDoc(f.Doc)})
 		}
 	}
 	d.Requirements = readmeRequirements(text)

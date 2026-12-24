@@ -38,10 +38,35 @@ func TestTableAfter(t *testing.T) {
 	}
 }
 
-func TestFirstSentence(t *testing.T) {
+func TestOptionDoc(t *testing.T) {
 	t.Parallel()
-	if got, want := firstSentence("Sets the level. It has more text."), "Sets the level."; got != want {
-		t.Errorf("firstSentence = %q, want %q", got, want)
+	tests := []struct{ in, want string }{
+		{"Sets the level (D141).\nIt has more text.", "Sets the level. It has more text."},
+		{"It stops the query (measured by hand on 3.12.12). Zero sets none.", "It stops the query. Zero sets none."},
+		{"It fails (recorded: \"a page of minus one\").", "It fails."},
+		{"It is refused (measured and D142), as (D109 and D220 item 3) says.", "It is refused, as says."},
+		{"It has none (not measured, source: X), and says so (docs/X.md, \"Y\").", "It has none, and says so."},
+		{"A server (the first one) stays.", "A server (the first one) stays."},
+	}
+	for _, test := range tests {
+		if got := optionDoc(test.in); got != test.want {
+			t.Errorf("optionDoc(%q) = %q, want %q", test.in, got, test.want)
+		}
+	}
+}
+
+func TestParseDriverTable(t *testing.T) {
+	t.Parallel()
+	row := "| [`x`](https://example.com/x) | X and Y | [`v0.1.0`](https://example.com/v0.1.0) |"
+	want := listedDriver{Name: "x", Database: "X and Y", First: "v0.1.0"}
+	got, err := parseDriverTable(row + "\n")
+	if err != nil || len(got) != 1 || got[0] != want {
+		t.Errorf("parseDriverTable with no port = %+v, %v, want %+v", got, err, want)
+	}
+	want.DefaultPort = "443, or 80 with `tls=false`"
+	got, err = parseDriverTable(row + " " + want.DefaultPort + " |\n")
+	if err != nil || len(got) != 1 || got[0] != want {
+		t.Errorf("parseDriverTable with a port = %+v, %v, want %+v", got, err, want)
 	}
 }
 

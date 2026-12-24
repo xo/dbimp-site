@@ -1,7 +1,7 @@
 // Tests of src/lib/expand.mjs. Run with: node --test "src/lib/*.test.mjs"
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { driverMarkdown, driversMarkdown, expand, importPath } from "./expand.mjs";
+import { driverMarkdown, driversMarkdown, expand, importPath, portText } from "./expand.mjs";
 
 test("a dbimp driver and a sister driver have their own import paths", () => {
   assert.equal(
@@ -34,6 +34,24 @@ test("the sister drivers are in their own group", () => {
   const sisters = driversMarkdown("test", "sister");
   assert.match(sisters, /\/sisters\/oracle\//);
   assert.doesNotMatch(sisters, /\/drivers\//);
+});
+
+test("the port comes from the table of the README, and then from the form", () => {
+  assert.equal(
+    portText({ port: 8123, defaultPort: "8123, or 8443 with TLS" }),
+    "If the DSN names no port, the driver uses 8123, or 8443 with TLS."
+  );
+  assert.equal(portText({ defaultPort: "None. The DSN takes no port" }), "The DSN takes no port.");
+  assert.equal(portText({ port: 8123 }), "The form names the port 8123.");
+  assert.equal(portText({}), "");
+});
+
+test("an option says when the driver refuses it, and a name in angle brackets stays", () => {
+  assert.match(
+    driverMarkdown("databend", "reference", "test"),
+    /WithReadonly[^\n]*fails with dbimp\.ErrNotSupported/
+  );
+  assert.match(driverMarkdown("trino", "reference", "test"), /session\.\\<name>/);
 });
 
 test("a wrong part fails", () => {

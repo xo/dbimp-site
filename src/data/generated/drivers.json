@@ -15,17 +15,17 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the bucket and the scope of a collection that a statement names alone, as WithQueryContext does."
+                    "doc": "WithDatabase sets the bucket and the scope of a collection that a statement names alone, as WithQueryContext does. It is the name that every driver gives the option. The query service has no database, and query_context is the setting nearest to one."
                 },
                 {
                     "name": "WithDurability",
                     "signature": "WithDurability(v string) Option",
-                    "doc": "WithDurability sets the durability of a transaction, such as \"none\" or \"majority\"."
+                    "doc": "WithDurability sets the durability of a transaction, such as \"none\" or \"majority\". It applies to BeginTx, through WithOptions. A statement that runs as a transaction of its own takes WithParameter(\"durability_level\", v)."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any parameter of the request by its name, such as \"profile\" or \"client_context_id\", as the SDKs of Couchbase do with their raw options."
+                    "doc": "WithParameter sets any parameter of the request by its name, such as \"profile\" or \"client_context_id\", as the SDKs of Couchbase do with their raw options. The value is encoded with json/v2. A parameter named here replaces one that the driver sets itself."
                 },
                 {
                     "name": "WithQueryContext",
@@ -40,7 +40,7 @@
                 {
                     "name": "WithScanConsistency",
                     "signature": "WithScanConsistency(v string) Option",
-                    "doc": "WithScanConsistency sets the scan consistency, \"not_bounded\" or \"request_plus\"."
+                    "doc": "WithScanConsistency sets the scan consistency, \"not_bounded\" or \"request_plus\". A read that must see an earlier write sends \"request_plus\", because Couchbase updates an index after a write."
                 },
                 {
                     "name": "WithTimeout",
@@ -50,7 +50,7 @@
                 {
                     "name": "WithTransactionTimeout",
                     "signature": "WithTransactionTimeout(d time.Duration) Option",
-                    "doc": "WithTransactionTimeout sets how long a transaction can last before the server ends it."
+                    "doc": "WithTransactionTimeout sets how long a transaction can last before the server ends it. It applies to BeginTx, through WithOptions."
                 }
             ],
             "transactions": true,
@@ -227,27 +227,27 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the database of the statement, which the header Surreal-DB names, as the second segment of the path of the DSN does."
+                    "doc": "WithDatabase sets the database of the statement, which the header Surreal-DB names, as the second segment of the path of the DSN does. The credentials stay those of the DSN."
                 },
                 {
                     "name": "WithNamespace",
                     "signature": "WithNamespace(name string) Option",
-                    "doc": "WithNamespace sets the namespace of the statement, which the header Surreal-NS names, as the first segment of the path of the DSN does."
+                    "doc": "WithNamespace sets the namespace of the statement, which the header Surreal-NS names, as the first segment of the path of the DSN does. The credentials stay those of the DSN."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of the RPC request by its name, such as \"id\"."
+                    "doc": "WithParameter sets any key of the body of the RPC request by its name, such as \"id\". The value is encoded as a variable is. A key named here replaces one that the driver sets itself, as in Couchbase. The server ignores a key that it does not know."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(v bool) Option",
-                    "doc": "WithReadonly would make the server refuse a write."
+                    "doc": "WithReadonly would make the server refuse a write. The RPC protocol has no read-only mode (the RPC manual), so a statement with it fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout would set the time that the server gives the request."
+                    "doc": "WithTimeout would set the time that the server gives the request. The RPC method query takes the text and the variables only, and the server has a timeout for all requests only (the RPC manual). So a statement with it fails with dbimp.ErrNotSupported. The TIMEOUT clause of SurrealQL limits one statement."
                 }
             ],
             "transactions": false,
@@ -509,22 +509,22 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the database of the statement or the transaction, which the path of the request names."
+                    "doc": "WithDatabase sets the database of the statement or the transaction, which the path of the request names. A statement of a transaction runs in the database of the transaction, so another database there fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of the request by its name, such as \"includeCounters\" or \"impersonatedUser\"."
+                    "doc": "WithParameter sets any key of the body of the request by its name, such as \"includeCounters\" or \"impersonatedUser\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(v bool) Option",
-                    "doc": "WithReadonly makes the server refuse a statement that writes, with accessMode READ (measured)."
+                    "doc": "WithReadonly makes the server refuse a statement that writes, with accessMode READ. In a transaction, it applies to BeginTx."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement, as maxExecutionTime, which counts whole seconds, so the driver rounds d up to the next second (measured by hand on 2026.09.0)."
+                    "doc": "WithTimeout sets the time that the server gives the statement, as maxExecutionTime, which counts whole seconds, so the driver rounds d up to the next second. The server stops a statement that runs longer, and the error arrives after its rows. 5.26.31 ignores maxExecutionTime, so on a release older than 2026.04 the statement fails with dbimp.ErrNotSupported."
                 }
             ],
             "transactions": true,
@@ -809,7 +809,7 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the database of the statement, sent as db, as the path of the DSN does."
+                    "doc": "WithDatabase sets the database of the statement, sent as db, as the path of the DSN does. An INSERT with INTO writes to the database of INTO."
                 },
                 {
                     "name": "WithDescribe",
@@ -819,12 +819,12 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of the request by its name, such as \"epoch\" for InfluxQL."
+                    "doc": "WithParameter sets any key of the body of the request by its name, such as \"epoch\" for InfluxQL. For SQL, the value is encoded with json/v2. For InfluxQL, whose body is a form, a string is the value as it is, and any other value is its JSON text. A key named here replaces one that the driver sets itself, as in Couchbase. An INSERT sends no body of keys, so it ignores WithParameter."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(v bool) Option",
-                    "doc": "WithReadonly would make the server refuse a write."
+                    "doc": "WithReadonly would make the server refuse a write. GET /query runs a write on InfluxDB 1 with only a warning, and no release has another read-only mode. So a statement with it fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithRetentionPolicy",
@@ -834,7 +834,7 @@
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout would set the time that the server gives the statement."
+                    "doc": "WithTimeout would set the time that the server gives the statement. No release has a timeout for one request: InfluxDB 1 and 2 have one for the whole server, and the manual of InfluxDB 3 names none. So a statement with it fails with dbimp.ErrNotSupported."
                 }
             ],
             "transactions": false,
@@ -1021,22 +1021,22 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the database of the statement or the transaction, which the path of the request names."
+                    "doc": "WithDatabase sets the database of the statement or the transaction, which the path of the request names. A statement of a transaction runs in the database of the transaction, so another database there fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of POST /_api/cursor by its name, such as \"ttl\" or \"memoryLimit\"."
+                    "doc": "WithParameter sets any key of the body of POST /_api/cursor by its name, such as \"ttl\" or \"memoryLimit\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(v bool) Option",
-                    "doc": "WithReadonly makes the transaction of BeginTx read-only, as the ReadOnly of sql.TxOptions does: it names no collection for write."
+                    "doc": "WithReadonly makes the transaction of BeginTx read-only, as the ReadOnly of sql.TxOptions does: it names no collection for write. The server has no read-only mode for one query, so a statement with WithReadonly fails with dbimp.ErrNotSupported, unless it runs in a read-only transaction."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the query, as options.maxRuntime, in seconds with a fraction."
+                    "doc": "WithTimeout sets the time that the server gives the query, as options.maxRuntime, in seconds with a fraction. The server kills a query that runs longer, with HTTP 410 and the error 1500."
                 }
             ],
             "transactions": true,
@@ -1210,22 +1210,22 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the database of the statement, which the session of the request names, as the path of the DSN does."
+                    "doc": "WithDatabase sets the database of the statement, which the session of the request names, as the path of the DSN does. The next statement of the connection returns to the database of its session."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of POST /v1/query by its name, such as \"pagination\"."
+                    "doc": "WithParameter sets any key of the body of POST /v1/query by its name, such as \"pagination\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(v bool) Option",
-                    "doc": "WithReadonly would make the server refuse a write."
+                    "doc": "WithReadonly would make the server refuse a write. The server has no read-only mode for one statement, so a statement with it fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement, as the setting max_execute_time_in_seconds, which counts whole seconds, so the driver rounds d up to the next second."
+                    "doc": "WithTimeout sets the time that the server gives the statement, as the setting max_execute_time_in_seconds, which counts whole seconds, so the driver rounds d up to the next second. The server stops a statement that runs longer with the code 1043."
                 },
                 {
                     "name": "WithTimezone",
@@ -1556,7 +1556,7 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase would choose a database."
+                    "doc": "WithDatabase would choose a database. Pinot has tables and no databases, so a statement with it fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithEngine",
@@ -1566,17 +1566,17 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of POST /query/sql by its name, such as \"trace\"."
+                    "doc": "WithParameter sets any key of the body of POST /query/sql by its name, such as \"trace\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase. So \"queryOptions\" replaces every query option that the driver sends, enableNullHandling and the id of the query too."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. The Broker takes no write of any kind, so every statement is read-only, and the option changes nothing."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the query, as the query option timeoutMs, which counts whole milliseconds, so the driver rounds d up to the next millisecond."
+                    "doc": "WithTimeout sets the time that the server gives the query, as the query option timeoutMs, which counts whole milliseconds, so the driver rounds d up to the next millisecond. The server stops a query that runs longer with the code 250. Zero leaves the timeout of the server, which is 10 seconds by default."
                 }
             ],
             "transactions": false,
@@ -1833,7 +1833,7 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase would choose a database."
+                    "doc": "WithDatabase would choose a database. rqlite has one database, so a statement with it fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithFreshness",
@@ -1848,17 +1848,17 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the URL of the request by its name, such as \"timings\" or \"qualify_columns\", with the text of value."
+                    "doc": "WithParameter sets any key of the URL of the request by its name, such as \"timings\" or \"qualify_columns\", with the text of value. The server reads a flag by its presence, so nil and \"\" send the key alone. A key named here replaces one that the driver sets itself, such as \"db_timeout\" or \"level\"."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly sends the statement to /db/query, which runs it on a read-only connection, so the server refuses a write with the error `attempt to change database via query operation` (measured and D142)."
+                    "doc": "WithReadonly sends the statement to /db/query, which runs it on a read-only connection, so the server refuses a write with the error `attempt to change database via query operation`. A user with only the permission query can run a statement with it."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement, as the key db_timeout."
+                    "doc": "WithTimeout sets the time that the server gives the statement, as the key db_timeout. The server stops a read that runs longer with the error `query timeout`, and a write with `execute timeout`, and keeps nothing of the write. When the context has a deadline too, the shorter of the two goes. The driver also ends the request at that time, because 9.4.5 ignores db_timeout for a read on /db/request, and a read stops when its client leaves. Zero sets no timeout."
                 }
             ],
             "transactions": false,
@@ -2042,27 +2042,27 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the namespace of the statement, as WithNamespace does."
+                    "doc": "WithDatabase sets the namespace of the statement, as WithNamespace does. A namespace is the database of libSQL."
                 },
                 {
                     "name": "WithNamespace",
                     "signature": "WithNamespace(name string) Option",
-                    "doc": "WithNamespace sets the namespace of the statement, sent as x-namespace, as the key namespace of the DSN does."
+                    "doc": "WithNamespace sets the namespace of the statement, sent as x-namespace, as the key namespace of the DSN does. A statement of a transaction runs in the namespace of the transaction."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the statement of Hrana by its name, such as \"want_rows\"."
+                    "doc": "WithParameter sets any key of the statement of Hrana by its name, such as \"want_rows\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, such as \"sql\" or \"args\"."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly would make the server refuse a write."
+                    "doc": "WithReadonly would make the server refuse a write. The server keeps no statement or transaction read-only: it took an INSERT inside BEGIN TRANSACTION READONLY. So WithReadonly(true) fails with dbimp.ErrNotSupported. A token with the claim ro is read-only."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout ends the request of the statement after d."
+                    "doc": "WithTimeout ends the request of the statement after d. The server stops a statement when its client leaves, and Hrana has no timeout of its own, so the end of the request stops the statement. Zero sets no timeout."
                 }
             ],
             "transactions": true,
@@ -2255,7 +2255,7 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase would choose the schema of one statement."
+                    "doc": "WithDatabase would choose the schema of one statement. The schema is a property of the connection of Avatica, which one statement cannot change, so a statement with it fails with dbimp.ErrNotSupported. The SQL can name the schema of each table."
                 },
                 {
                     "name": "WithFrameSize",
@@ -2265,17 +2265,17 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the request that runs the statement by its name, such as \"maxRowCount\"."
+                    "doc": "WithParameter sets any key of the request that runs the statement by its name, such as \"maxRowCount\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly would make the server refuse a write of one statement."
+                    "doc": "WithReadonly would make the server refuse a write of one statement. readOnly is a property of the connection of Avatica, which one statement cannot change, so WithReadonly(true) fails with dbimp.ErrNotSupported. BeginTx with ReadOnly makes a transaction read-only."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout would bound the time of the statement on the server."
+                    "doc": "WithTimeout would bound the time of the statement on the server. Avatica has none, and the server runs a query to its end when its client leaves, so a timeout above zero fails with dbimp.ErrNotSupported. The context of the statement still stops its request and its read."
                 }
             ],
             "transactions": true,
@@ -2548,17 +2548,17 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase names the database of one statement."
+                    "doc": "WithDatabase names the database of one statement. Druid has no database to choose, so a statement with it fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of POST /druid/v2/sql by its name, such as \"context\"."
+                    "doc": "WithParameter sets any key of the body of POST /druid/v2/sql by its name, such as \"context\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase. So \"context\" replaces the whole context that the driver sends, the id of the query and the time zone too, and the driver can then no longer cancel the query by its id."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. The SQL API of Druid takes no write of any kind, so every statement is read-only, and the option changes nothing."
                 },
                 {
                     "name": "WithTimeZone",
@@ -2568,7 +2568,7 @@
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the query, as timeout in the context of the query, as the key timeout of the DSN does."
+                    "doc": "WithTimeout sets the time that the server gives the query, as timeout in the context of the query, as the key timeout of the DSN does. The server counts whole milliseconds, so the driver rounds d up to the next millisecond. The server stops a query that runs longer with HTTP 504 and the category TIMEOUT. Zero sends no timeout, and the server uses its own."
                 }
             ],
             "transactions": false,
@@ -2801,17 +2801,17 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the catalog of one statement, as the first part of the path of the DSN does."
+                    "doc": "WithDatabase sets the catalog of one statement, as the first part of the path of the DSN does. Neither server has a database, and the catalog is the nearest name."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a property of the session for one statement by its name, such as \"query_max_run_time\", as the keys session.<name> of the DSN do."
+                    "doc": "WithParameter sets a property of the session for one statement by its name, such as \"query_max_run_time\", as the keys session.<name> of the DSN do. The servers take no body of keys, so the property of the session is the setting that a caller names. The value is written with fmt.Sprint. A property named here replaces the one of the connection, and a name that the server does not know fails the statement with INVALID_SESSION_PROPERTY. WithParameter(name, nil) writes no value, and fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. Neither server has a setting for one statement. A transaction can be read only, which BeginTx sets from sql.TxOptions, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithSchema",
@@ -2831,7 +2831,7 @@
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement, as the session property query_max_execution_time, as the key timeout of the DSN does."
+                    "doc": "WithTimeout sets the time that the server gives the statement, as the session property query_max_execution_time, as the key timeout of the DSN does. The server counts whole milliseconds, so the driver rounds d up to the next millisecond. The server stops a statement that runs longer with the error EXCEEDED_TIME_LIMIT. Zero sends no timeout, and the server uses its own."
                 }
             ],
             "transactions": true,
@@ -3221,17 +3221,17 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a setting of the server for one statement by its name, such as \"max_threads\"."
+                    "doc": "WithParameter sets a setting of the server for one statement by its name, such as \"max_threads\". The value is written with fmt.Sprint, and a bool is 1 or 0. A name that the driver sets itself, such as \"query_id\", takes this value in its place. So a caller who replaces \"default_format\" breaks the reading of the answer, and a caller who replaces \"query_id\" names the query that the driver cancels. A name that the server does not know fails the statement with the code 115. WithParameter(name, nil) writes no value, and fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing, with the setting readonly set to 1."
+                    "doc": "WithReadonly asks that the statement write nothing, with the setting readonly set to 1. The server then refuses a write with the code 164, and a change of a setting in the text of the statement, such as a SETTINGS clause. It still accepts the settings in the query string, which are the settings of the driver."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement, as the setting max_execution_time, which counts seconds with a fraction."
+                    "doc": "WithTimeout sets the time that the server gives the statement, as the setting max_execution_time, which counts seconds with a fraction. The server stops a statement that runs longer with the code 159, which is HTTP 408 on 26.9, and an error after the rows on 25.3 and 25.8. Zero sends no timeout, and the server uses its own. The DSN has no key for it, because a user who cannot change the setting gets an error."
                 }
             ],
             "transactions": false,
@@ -3728,22 +3728,22 @@
                 {
                     "name": "WithAutoLimit",
                     "signature": "WithAutoLimit(n int) Option",
-                    "doc": "WithAutoLimit sets the most rows that the server sends for one statement, as the key autolimit of the DSN does, and sends it as autoLimit."
+                    "doc": "WithAutoLimit sets the most rows that the server sends for one statement, as the key autolimit of the DSN does, and sends it as autoLimit. Zero sends none. A result as long as the limit does not say whether rows were left out."
                 },
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase names the schema of one statement, as the key schema of the DSN does, such as \"dfs.tmp\"."
+                    "doc": "WithDatabase names the schema of one statement, as the key schema of the DSN does, such as \"dfs.tmp\". It is the schema of a table whose name has none, and the driver sends it as defaultSchema."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of POST /query.json by its name, such as \"options\"."
+                    "doc": "WithParameter sets any key of the body of POST /query.json by its name, such as \"options\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase. So \"options\" replaces the options that the driver sends, the verbose option of the errors too, and an error before any row then has no message."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks the server to refuse a write."
+                    "doc": "WithReadonly asks the server to refuse a write. The server runs CREATE TABLE AS and has no setting that refuses it, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported, and WithReadonly(false) asks for nothing."
                 },
                 {
                     "name": "WithSchema",
@@ -3753,7 +3753,7 @@
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout asks the server to stop the statement after d."
+                    "doc": "WithTimeout asks the server to stop the statement after d. The REST interface of Drill has no such setting, so a statement with a d above zero fails with dbimp.ErrNotSupported, and a d of zero asks for nothing. The context of the statement sets a limit that the driver keeps itself, and then cancels the query on the server."
                 }
             ],
             "transactions": false,
@@ -3994,22 +3994,22 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase names the collection whose /sql handler takes the statement, in place of the collection of the DSN."
+                    "doc": "WithDatabase names the collection whose /sql handler takes the statement, in place of the collection of the DSN. FROM still names the table."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a field of the form of POST /solr/<collection>/sql by its name, such as \"numWorkers\"."
+                    "doc": "WithParameter sets a field of the form of POST /solr/<collection>/sql by its name, such as \"numWorkers\". A string is sent as it is, a []string as one field for each element, and any other value as its text. A field named here replaces one that the driver sets itself, such as \"includeMetadata\" or \"aggregationMode\". So WithParameter(\"aggregationMode\", \"map_reduce\") turns on the mode that the DSN refuses, and WithParameter(\"includeMetadata\", \"false\") makes the answer name no column before its rows."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. A query writes nothing, so WithReadonly(true) changes nothing for it, and Exec of an INSERT, an UPDATE or a DELETE with it fails with dbimp.ErrInvalidValue before the driver sends a request."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout cannot give the server a time for the statement."
+                    "doc": "WithTimeout cannot give the server a time for the statement. The server has no setting that honors one: timeAllowed cut nothing, so a statement with a timeout other than zero fails with dbimp.ErrNotSupported. The deadline of the context stops the request."
                 }
             ],
             "transactions": false,
@@ -4274,12 +4274,12 @@
                 {
                     "name": "WithCatalog",
                     "signature": "WithCatalog(name string) Option",
-                    "doc": "WithCatalog sets the cluster of the statement, as catalog, as the key catalog of the DSN does."
+                    "doc": "WithCatalog sets the cluster of the statement, as catalog, as the key catalog of the DSN does. The name of the local cluster works, and the name of a cluster that is not configured fails with HTTP 404."
                 },
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase names the database of one statement."
+                    "doc": "WithDatabase names the database of one statement. Elasticsearch has no database to choose, and its catalog is a cluster, which WithCatalog sets. A statement with WithDatabase fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithFetchSize",
@@ -4289,17 +4289,17 @@
                 {
                     "name": "WithFieldMultiValueLeniency",
                     "signature": "WithFieldMultiValueLeniency(on bool) Option",
-                    "doc": "WithFieldMultiValueLeniency sets field_multi_value_leniency, as the key of the DSN does."
+                    "doc": "WithFieldMultiValueLeniency sets field_multi_value_leniency, as the key of the DSN does. When it is true, a field that holds several values gives its first value, and the other values are lost with no sign."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of POST /_sql by its name, such as \"filter\" or \"runtime_mappings\"."
+                    "doc": "WithParameter sets any key of the body of POST /_sql by its name, such as \"filter\" or \"runtime_mappings\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase, so \"params\" replaces the arguments of the statement. The key applies to the first request of a statement and not to the request for each next page, which sends only the cursor and the keys of the driver."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(on bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. With true, an INSERT, an UPDATE or a DELETE fails with dbimp.ErrInvalidValue before it sends a request. A statement that the SQL API runs writes nothing in any case, so the option changes nothing for it."
                 },
                 {
                     "name": "WithTimeZone",
@@ -4309,7 +4309,7 @@
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement, as request_timeout."
+                    "doc": "WithTimeout sets the time that the server gives the statement, as request_timeout. The server counts milliseconds, so the driver rounds d up to the next millisecond. The server stops a statement that runs longer with search_timeout_exception, and HTTP 504 on 8.19.22 and HTTP 429 on 9.4.6 and 9.5.3. Zero sends no timeout, and the server uses its own."
                 }
             ],
             "transactions": false,
@@ -4702,7 +4702,7 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase names the database of one statement."
+                    "doc": "WithDatabase names the database of one statement. OpenSearch has no database to choose, so a statement with WithDatabase fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithFetchSize",
@@ -4712,17 +4712,17 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of POST /_plugins/_sql by its name, such as \"filter\", which holds a query of the Query DSL, or \"fetch_size\"."
+                    "doc": "WithParameter sets any key of the body of POST /_plugins/_sql by its name, such as \"filter\", which holds a query of the Query DSL, or \"fetch_size\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase, so \"fetch_size\" replaces the page size of the driver, and 0 turns paging off. The key applies to the first request of a statement and not to the request for each next page, which sends only the cursor. A statement of INSERT, UPDATE or DELETE ignores the key, because it is no request of the SQL plugin. A statement with \"filter\" runs in the legacy engine of the server, whose types, errors and pages differ."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. A statement of INSERT, UPDATE or DELETE that runs with WithReadonly(true) fails with dbimp.ErrInvalidValue before it sends a request. A SELECT is not affected."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout asks the server to stop the statement after d."
+                    "doc": "WithTimeout asks the server to stop the statement after d. The SQL plugin has no such setting: wait_for_completion_timeout does not work, and the plugin has no way to cancel a statement. A statement with a positive timeout fails with dbimp.ErrNotSupported, so that a caller never believes that it holds. The context of the statement bounds the request instead."
                 }
             ],
             "transactions": false,
@@ -5010,22 +5010,22 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase names the database of one statement."
+                    "doc": "WithDatabase names the database of one statement. DynamoDB has no database to choose, so a statement with it fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of ExecuteStatement by its name, such as \"ConsistentRead\", \"Limit\" or \"ReturnConsumedCapacity\"."
+                    "doc": "WithParameter sets any key of the body of ExecuteStatement by its name, such as \"ConsistentRead\", \"Limit\" or \"ReturnConsumedCapacity\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, such as \"Statement\" or \"Parameters\", as in Couchbase. The driver sends the keys again with each page of a result, so \"Limit\" limits each page, and not the result."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. DynamoDB has no setting that makes it refuse a write for one request, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported. A policy of IAM that allows reads only makes a read-only principal."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement."
+                    "doc": "WithTimeout sets the time that the server gives the statement. DynamoDB has no such setting, because each request reads one page and ends fast, so a positive value fails the statement with dbimp.ErrNotSupported. The context of the statement is the way to bound it. Zero asks for nothing."
                 }
             ],
             "transactions": false,
@@ -5222,12 +5222,12 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a parameter of the session of one statement by its name, such as \"QUERY_TAG\", in parameters of the body."
+                    "doc": "WithParameter sets a parameter of the session of one statement by its name, such as \"QUERY_TAG\", in parameters of the body. The value is written as text with fmt.Sprint. The server reads a parameter in the same way in each statement, and the parameter ends with the statement, because each request is its own session. A parameter that changes the text of a value is refused with dbimp.ErrNotSupported, because the driver reads each value in the form that docs/SNOWFLAKE.md names: DATE_OUTPUT_FORMAT, TIME_OUTPUT_FORMAT, TIMESTAMP_OUTPUT_FORMAT, TIMESTAMP_LTZ_OUTPUT_FORMAT, TIMESTAMP_NTZ_OUTPUT_FORMAT, TIMESTAMP_TZ_OUTPUT_FORMAT, BINARY_OUTPUT_FORMAT, GEOGRAPHY_OUTPUT_FORMAT and GEOMETRY_OUTPUT_FORMAT. MULTI_STATEMENT_COUNT is refused too, because the driver does not read the child statements that a request of several statements makes. WithParameter(\"TIMEZONE\", v) replaces the time zone of the DSN. A value of nil fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. Snowflake has no such setting for one statement, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithRole",
@@ -5242,12 +5242,12 @@
                 {
                     "name": "WithTimeZone",
                     "signature": "WithTimeZone(name string) Option",
-                    "doc": "WithTimeZone sets the time zone of the session of one statement, as the parameter TIMEZONE, as the key timezone of the DSN does."
+                    "doc": "WithTimeZone sets the time zone of the session of one statement, as the parameter TIMEZONE, as the key timezone of the DSN does. A timestamp_ltz value of the statement takes this zone."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement, as timeout in the body, as the key timeout of the DSN does."
+                    "doc": "WithTimeout sets the time that the server gives the statement, as timeout in the body, as the key timeout of the DSN does. The server counts whole seconds, so the driver rounds d up to the next second. The server stops a statement that runs longer with HTTP 408 and the code 000630. Zero sends no timeout, and the server uses its own."
                 },
                 {
                     "name": "WithWarehouse",
@@ -5505,17 +5505,17 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the schema of one statement, because Spark calls a schema a database: current_database() answers the schema (measured)."
+                    "doc": "WithDatabase sets the schema of one statement, because Spark calls a schema a database: current_database() answers the schema. It is the same as WithSchema, and as the key schema of the DSN."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a member of the body of the request by its name, such as \"query_tags\"."
+                    "doc": "WithParameter sets a member of the body of the request by its name, such as \"query_tags\". It replaces the member of the driver with the same name, as dbimp.MarshalParams does. The driver refuses a member that changes how it sends the statement or how it reads the result: warehouse_id, statement, parameters, wait_timeout, on_wait_timeout, row_limit, byte_limit, disposition and format. A value of nil fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. The Statement Execution API has no such setting for one statement, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithSchema",
@@ -5525,7 +5525,7 @@
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the longest time that the driver waits for the statement, as the key timeout of the DSN does."
+                    "doc": "WithTimeout sets the longest time that the driver waits for the statement, as the key timeout of the DSN does. The time runs from the request to the end of the result. When it ends, the driver cancels the statement on the server if it knows its id, and the error is context.DeadlineExceeded. Zero waits as long as the context allows."
                 }
             ],
             "transactions": false,
@@ -5813,7 +5813,7 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the default dataset of one statement, as the path of the DSN does."
+                    "doc": "WithDatabase sets the default dataset of one statement, as the path of the DSN does. BigQuery calls the database a dataset."
                 },
                 {
                     "name": "WithLocation",
@@ -5823,22 +5823,22 @@
                 {
                     "name": "WithMaxResults",
                     "signature": "WithMaxResults(n int) Option",
-                    "doc": "WithMaxResults sets the most rows in a page of the result of one statement, as the key max_results of the DSN does."
+                    "doc": "WithMaxResults sets the most rows in a page of the result of one statement, as the key max_results of the DSN does. Zero leaves the size to the service."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a member of the request of one statement by its name, such as \"labels\", \"maximumBytesBilled\", \"dryRun\", \"useQueryCache\", \"requestId\" or \"createSession\"."
+                    "doc": "WithParameter sets a member of the request of one statement by its name, such as \"labels\", \"maximumBytesBilled\", \"dryRun\", \"useQueryCache\", \"requestId\" or \"createSession\". The value is written as JSON. It replaces the member of the same name that the driver writes, as dbimp.MarshalParams does. A member that changes how the driver binds or reads a value is refused with dbimp.ErrNotSupported: query, queryParameters, parameterMode, useLegacySql, formatOptions and queryResultsFormat. The members defaultDataset, location, maxResults and jobTimeoutMs have an option of their own, and WithParameter replaces them too. A value of nil fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. BigQuery has no such setting for one statement, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the service gives the job, as jobTimeoutMs, as the key timeout of the DSN does."
+                    "doc": "WithTimeout sets the time that the service gives the job, as jobTimeoutMs, as the key timeout of the DSN does. The service tries to stop a job that runs longer, and it can fail to. The driver rounds d up to the next millisecond. Zero sends none, and the service uses its own limit."
                 }
             ],
             "transactions": false,
@@ -6086,32 +6086,32 @@
                 {
                     "name": "WithCatalog",
                     "signature": "WithCatalog(name string) Option",
-                    "doc": "WithCatalog sets the data catalog of one statement, as the key catalog of the DSN does."
+                    "doc": "WithCatalog sets the data catalog of one statement, as the key catalog of the DSN does. It is Catalog of QueryExecutionContext."
                 },
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the database of the Glue Data Catalog for one statement, as the path of the DSN does."
+                    "doc": "WithDatabase sets the database of the Glue Data Catalog for one statement, as the path of the DSN does. It is Database of QueryExecutionContext."
                 },
                 {
                     "name": "WithOutput",
                     "signature": "WithOutput(location string) Option",
-                    "doc": "WithOutput sets the S3 location of the results of one statement, as the key output of the DSN does."
+                    "doc": "WithOutput sets the S3 location of the results of one statement, as the key output of the DSN does. A workgroup that enforces its own location ignores it."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of StartQueryExecution by its name, such as \"ResultReuseConfiguration\"."
+                    "doc": "WithParameter sets any key of the body of StartQueryExecution by its name, such as \"ResultReuseConfiguration\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, such as \"QueryString\" or \"ExecutionParameters\", as in Couchbase."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. Athena has no setting that makes it refuse a write for one request, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported. A policy of IAM that allows reads only makes a read-only principal."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement."
+                    "doc": "WithTimeout sets the time that the server gives the statement. A request of Athena has no such setting, because only the workgroup sets the timeout of its queries, so a positive value fails the statement with dbimp.ErrNotSupported. The context of the statement is the way to bound it, and the driver stops the query when the context ends. Zero asks for nothing."
                 },
                 {
                     "name": "WithWorkGroup",
@@ -6444,7 +6444,7 @@
                 {
                     "name": "WithContainer",
                     "signature": "WithContainer(name string) Option",
-                    "doc": "WithContainer names the container of one statement, in place of the container of the DSN."
+                    "doc": "WithContainer names the container of one statement, in place of the container of the DSN. The SQL of Cosmos DB has no container name in FROM, because the path of the request holds it."
                 },
                 {
                     "name": "WithDatabase",
@@ -6454,27 +6454,27 @@
                 {
                     "name": "WithPageSize",
                     "signature": "WithPageSize(n int) Option",
-                    "doc": "WithPageSize sets the number of documents in a page of the result, which the server takes in the header X-Ms-Max-Item-Count."
+                    "doc": "WithPageSize sets the number of documents in a page of the result, which the server takes in the header X-Ms-Max-Item-Count. Zero leaves it to the server, and -1 lets the server choose the size of each page. A value below -1 fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any key of the body of the query by its name, such as \"query\" or \"parameters\"."
+                    "doc": "WithParameter sets any key of the body of the query by its name, such as \"query\" or \"parameters\". The value is encoded with json/v2. A key named here replaces one that the driver sets itself, as in Couchbase."
                 },
                 {
                     "name": "WithPartitionKey",
                     "signature": "WithPartitionKey(value any) Option",
-                    "doc": "WithPartitionKey limits the statement to the documents whose partition key is value."
+                    "doc": "WithPartitionKey limits the statement to the documents whose partition key is value. The value is encoded with json/v2, so a string, a number, a bool and nil, which is null, are the values of a partition key. The server then serves an aggregate, TOP, ORDER BY, OFFSET LIMIT and DISTINCT that it refuses across partitions. The DSN key partitionkey sets a string value for every statement."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. A query writes nothing, so WithReadonly(true) changes nothing for it, and Exec of an INSERT, an UPDATE or a DELETE fails with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement."
+                    "doc": "WithTimeout sets the time that the server gives the statement. The REST API of Cosmos DB has no such setting, so a positive value fails the statement with dbimp.ErrNotSupported. The context of the statement is the way to bound it. Zero asks for nothing."
                 }
             ],
             "transactions": false,
@@ -6642,27 +6642,27 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the database of one statement, as the last part of the path of the DSN does."
+                    "doc": "WithDatabase sets the database of one statement, as the last part of the path of the DSN does. The name is the id of a database of the project and the instance of the DSN, such as \"other\". The driver keeps one session for each database. A statement of a transaction runs in the database of the transaction, so WithDatabase with another database fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithDatabaseRole",
                     "signature": "WithDatabaseRole(name string) Option",
-                    "doc": "WithDatabaseRole sets the database role of one statement, as the key database_role of the DSN does."
+                    "doc": "WithDatabaseRole sets the database role of one statement, as the key database_role of the DSN does. The driver keeps one session for each pair of a database and a role, because the server fixes the role when it makes the session. An empty name keeps the role of the DSN. A statement of a transaction runs as the role of the transaction, so WithDatabaseRole with another role fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a member of the body of the request by its name, for a setting that the driver has no option for."
+                    "doc": "WithParameter sets a member of the body of the request by its name, for a setting that the driver has no option for. It replaces a member that the driver sets itself. For a statement it sets a member of executeStreamingSql, such as queryMode, queryOptions, requestOptions, directedReadOptions or transaction. For a transaction it sets a member of beginTransaction, such as options, and the members maxCommitDelay, returnCommitStats and requestOptions of the commit. A value of nil fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. The driver runs the statement in a read-only transaction that has no commit, so the server refuses a DML statement with HTTP 400. A DDL statement fails with dbimp.ErrNotSupported. In BeginTx, WithReadonly(true) makes the transaction read-only, as sql.TxOptions does."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout asks for a time that the server gives the statement."
+                    "doc": "WithTimeout asks for a time that the server gives the statement. Spanner has no such setting for a request of the REST API, because the deadline belongs to the client, so a positive value fails the statement with dbimp.ErrNotSupported. The context of the statement is the way to bound it. Zero asks for nothing."
                 }
             ],
             "transactions": true,
@@ -6878,27 +6878,27 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the schema of the statement, as WithSchema does."
+                    "doc": "WithDatabase sets the schema of the statement, as WithSchema does. The schema is the database of Exasol."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets any member of the request of the statement by its name, such as \"attributes\"."
+                    "doc": "WithParameter sets any member of the request of the statement by its name, such as \"attributes\". The value is encoded with json/v2. A member named here replaces one that the driver sets itself, such as \"sqlText\"."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks for a statement that the server refuses to write with."
+                    "doc": "WithReadonly asks for a statement that the server refuses to write with. The server has no read-only statement or transaction, so WithReadonly(true) fails with dbimp.ErrNotSupported. A user with no write privilege is read-only."
                 },
                 {
                     "name": "WithSchema",
                     "signature": "WithSchema(name string) Option",
-                    "doc": "WithSchema opens the schema before the statement, if the session has another one open."
+                    "doc": "WithSchema opens the schema before the statement, if the session has another one open. The schema stays open after the statement, because it is an attribute of the session, as the path of the DSN is."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout ends the statement after d."
+                    "doc": "WithTimeout ends the statement after d. When d passes, the driver sends abortQuery, so the server stops the statement, and the connection stays usable. The error is context.DeadlineExceeded. Zero sets no timeout. The key querytimeout of the DSN is the limit that the server keeps itself."
                 }
             ],
             "transactions": true,
@@ -7114,12 +7114,12 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the project of one statement, because a project is the database of MaxCompute."
+                    "doc": "WithDatabase sets the project of one statement, because a project is the database of MaxCompute. It is the same as WithProject."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a setting of the server for one statement, by its name, such as \"odps.sql.timezone\"."
+                    "doc": "WithParameter sets a setting of the server for one statement, by its name, such as \"odps.sql.timezone\". It replaces the setting of the DSN with the same name. The value is a string, a bool or a number, and the driver sends its text. A value of nil fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithProject",
@@ -7129,12 +7129,12 @@
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. The server has no such setting for one statement, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the longest time that the driver waits for the statement, from the request to the end of the result."
+                    "doc": "WithTimeout sets the longest time that the driver waits for the statement, from the request to the end of the result. When it ends, the driver cancels the statement on the server, and the error is context.DeadlineExceeded. Zero waits as long as the context allows."
                 }
             ],
             "transactions": false,
@@ -7422,22 +7422,22 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the instance of one statement, as the path of the DSN does."
+                    "doc": "WithDatabase sets the instance of one statement, as the path of the DSN does. The host of the DSN names the instance too, so a name that differs from the instance of the DSN fails the statement with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a member of SQLQueryRequest by its name."
+                    "doc": "WithParameter sets a member of SQLQueryRequest by its name. The driver sets sql_version (an integer, 1 by default) and search_token (a string, empty by default), and a value here replaces them. The member version is not open to the caller, because the driver reads FlatBuffers only. Any other name fails the statement with dbimp.ErrInvalidValue."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the statement write nothing."
+                    "doc": "WithReadonly asks that the statement write nothing. Tablestore has no setting that makes it refuse a write for one request, so WithReadonly(true) fails the statement with dbimp.ErrNotSupported. A policy that allows reads only makes a read-only principal."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the server gives the statement."
+                    "doc": "WithTimeout sets the time that the server gives the statement. The server accepts the hint MAX_EXECUTION_TIME in the text, but a test did not show that it stops a statement, so a positive value fails the statement with dbimp.ErrNotSupported. The context of the statement is the way to bound it. Zero asks for nothing."
                 }
             ],
             "transactions": false,
@@ -7622,27 +7622,27 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase would choose a database for one statement."
+                    "doc": "WithDatabase would choose a database for one statement. The database is a state of the session, which another statement of the connection would see, so a statement with it fails with dbimp.ErrNotSupported. The DSN names the database of the session."
                 },
                 {
                     "name": "WithFetchSize",
                     "signature": "WithFetchSize(n int) Option",
-                    "doc": "WithFetchSize sets the number of rows that each FetchResults asks for."
+                    "doc": "WithFetchSize sets the number of rows that each FetchResults asks for. The default is 1000."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a key of confOverlay of ExecuteStatement by its name, such as \"hive.exec.parallel\" on Hive, with the text of value."
+                    "doc": "WithParameter sets a key of confOverlay of ExecuteStatement by its name, such as \"hive.exec.parallel\" on Hive, with the text of value. The server applies it to this statement only."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly would send the statement on a read-only connection."
+                    "doc": "WithReadonly would send the statement on a read-only connection. Neither flavor has such a setting, so a statement with WithReadonly(true) fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets the time that the driver gives the statement, from its start to the end of its rows."
+                    "doc": "WithTimeout sets the time that the driver gives the statement, from its start to the end of its rows. When the time ends, the driver sends CancelOperation and the statement fails with context.DeadlineExceeded. When the context has a deadline too, the shorter of the two goes. Zero sets no timeout."
                 }
             ],
             "transactions": false,
@@ -7930,12 +7930,12 @@
                 {
                     "name": "WithBatchErrors",
                     "signature": "WithBatchErrors() Option",
-                    "doc": "WithBatchErrors runs a batch of DML past the rows that fail."
+                    "doc": "WithBatchErrors runs a batch of DML past the rows that fail. The batch returns a *BatchError, which holds the index and the error of each row that failed, and the other rows run. A statement that is not DML fails with ErrNotSupported."
                 },
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase names the database of one statement."
+                    "doc": "WithDatabase names the database of one statement. A connection of Oracle reaches one database, so a name fails the statement with ErrNotSupported."
                 },
                 {
                     "name": "WithLobFetch",
@@ -7945,7 +7945,7 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a setting of the server by its name, for a setting that the driver has no option for."
+                    "doc": "WithParameter sets a setting of the server by its name, for a setting that the driver has no option for. Oracle has none for one statement, so it fails the statement with ErrNotSupported. ALTER SESSION, or WithSessionParam on the connector, sets a setting of the session."
                 },
                 {
                     "name": "WithPrefetch",
@@ -7955,17 +7955,17 @@
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks that the server refuse a write."
+                    "doc": "WithReadonly asks that the server refuse a write. Oracle has it for a transaction, through sql.TxOptions, and not for one statement, so true fails the statement with ErrNotSupported."
                 },
                 {
                     "name": "WithRowCounts",
                     "signature": "WithRowCounts(counts *[]int64) Option",
-                    "doc": "WithRowCounts fills counts with the count of the rows that each row of a batch of DML changed, or with the count of the one row of a statement that is not a batch."
+                    "doc": "WithRowCounts fills counts with the count of the rows that each row of a batch of DML changed, or with the count of the one row of a statement that is not a batch. A statement that is not DML fails with ErrNotSupported."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout ends the call of a statement after d, through the break of Oracle Net, which leaves the connection usable."
+                    "doc": "WithTimeout ends the call of a statement after d, through the break of Oracle Net, which leaves the connection usable. Zero asks for nothing. It bounds the call that runs the statement, and not the fetches of its rows after it."
                 }
             ],
             "transactions": null,
@@ -8142,27 +8142,27 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the keyspace of the statement."
+                    "doc": "WithDatabase sets the keyspace of the statement. gocql sends it with the statement, which needs protocol version 5, and a server that speaks an older version refuses the statement."
                 },
                 {
                     "name": "WithIdempotent",
                     "signature": "WithIdempotent(idempotent bool) Option",
-                    "doc": "WithIdempotent tells gocql whether the statement is safe to run more than once."
+                    "doc": "WithIdempotent tells gocql whether the statement is safe to run more than once. gocql retries a statement only when it is idempotent."
                 },
                 {
                     "name": "WithPageSize",
                     "signature": "WithPageSize(n int) Option",
-                    "doc": "WithPageSize sets how many rows gocql reads in one page."
+                    "doc": "WithPageSize sets how many rows gocql reads in one page. gocql reads the next page when the rows of the current page are used up."
                 },
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a key of the request by its name."
+                    "doc": "WithParameter sets a key of the request by its name. The native protocol has no body of keys for a statement, so any name fails the statement with an error that wraps dbimp.ErrNotSupported. Use the option of the driver for each setting that gocql lets one statement change."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(readonly bool) Option",
-                    "doc": "WithReadonly asks the server to refuse a write."
+                    "doc": "WithReadonly asks the server to refuse a write. Cassandra has no read-only statement, so WithReadonly(true) fails the statement with an error that wraps dbimp.ErrNotSupported. Create a role that can only read, and connect as that role."
                 },
                 {
                     "name": "WithSerialConsistency",
@@ -8172,12 +8172,12 @@
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout ends the statement after d, which includes the time that it takes to read every page of its rows."
+                    "doc": "WithTimeout ends the statement after d, which includes the time that it takes to read every page of its rows. Zero sets no timeout of its own, and the timeout key of the DSN then applies to each request."
                 },
                 {
                     "name": "WithTimestamp",
                     "signature": "WithTimestamp(t time.Time) Option",
-                    "doc": "WithTimestamp sets the write time of the statement."
+                    "doc": "WithTimestamp sets the write time of the statement. Cassandra stores the time in microseconds."
                 }
             ],
             "transactions": false,
@@ -8556,22 +8556,22 @@
                 {
                     "name": "WithDatabase",
                     "signature": "WithDatabase(name string) Option",
-                    "doc": "WithDatabase sets the catalog of one statement."
+                    "doc": "WithDatabase sets the catalog of one statement. A statement of a transaction runs in the catalog of the transaction, and another catalog fails with dbimp.ErrNotSupported."
                 },
                 {
                     "name": "WithFetchSize",
                     "signature": "WithFetchSize(n int) Option",
-                    "doc": "WithFetchSize reads the rows of the result n at a time, in a block that the database driver fills with one call."
+                    "doc": "WithFetchSize reads the rows of the result n at a time, in a block that the database driver fills with one call. It is faster for a large result. It is a hint about speed. A result with a column that cannot be bound, such as a long text, is read one row at a time all the same. A value that does not fit the buffer of its column fails the read and never comes back cut short."
                 },
                 {
                     "name": "WithLastInsertID",
                     "signature": "WithLastInsertID(v bool) Option",
-                    "doc": "WithLastInsertID makes the result of Exec answer LastInsertId."
+                    "doc": "WithLastInsertID makes the result of Exec answer LastInsertId. ODBC has no call for it, so the driver asks the database with a statement that reads the value of the session: LAST_INSERT_ID() for MySQL and MariaDB, and last_insert_rowid() for SQLite. It runs after the insert on the same connection. A database with no such statement makes the statement fail with dbimp.ErrNotSupported, and the caller reads the id with RETURNING or OUTPUT."
                 },
                 {
                     "name": "WithMaxRows",
                     "signature": "WithMaxRows(n int64) Option",
-                    "doc": "WithMaxRows limits the number of rows that the statement returns."
+                    "doc": "WithMaxRows limits the number of rows that the statement returns. A negative value is not valid, and zero asks for no limit."
                 },
                 {
                     "name": "WithNoScan",
@@ -8581,17 +8581,17 @@
                 {
                     "name": "WithParameter",
                     "signature": "WithParameter(name string, value any) Option",
-                    "doc": "WithParameter sets a statement attribute by its name."
+                    "doc": "WithParameter sets a statement attribute by its name. The names are query_timeout, max_rows, no_scan, max_length, cursor_type, concurrency and keyset_size, and the value is an integer or a bool. A parameter replaces what another option sets for the same attribute."
                 },
                 {
                     "name": "WithReadonly",
                     "signature": "WithReadonly(v bool) Option",
-                    "doc": "WithReadonly asks the database to refuse a statement that writes."
+                    "doc": "WithReadonly asks the database to refuse a statement that writes. ODBC has no setting for it that every database driver enforces. So WithReadonly(true) always fails with dbimp.ErrNotSupported, and WithReadonly(false) asks for nothing. A database that needs it can use a read only account."
                 },
                 {
                     "name": "WithTimeout",
                     "signature": "WithTimeout(d time.Duration) Option",
-                    "doc": "WithTimeout sets how long the database gives the statement."
+                    "doc": "WithTimeout sets how long the database gives the statement. The driver rounds a part of a second up, because ODBC counts whole seconds. A database driver that ignores the setting makes the statement fail with dbimp.ErrNotSupported."
                 }
             ],
             "transactions": false,

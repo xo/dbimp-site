@@ -44,8 +44,12 @@ type Driver struct {
 	Summary string `json:"summary"`
 	// DSN is the form of the DSN, such as clickhouse://user:password@host:8123/database.
 	DSN string `json:"dsn"`
-	// Port is the default port that the form names, or 0.
+	// Port is the port that the form names, or 0.
 	Port int `json:"port,omitempty"`
+	// DefaultPort is what the table of README.md says about the port of a DSN
+	// that names none, such as "8123, or 8443 with TLS". It is empty when the
+	// table has no such column.
+	DefaultPort string `json:"defaultPort,omitempty"`
 	// Open is the line of the package comment that opens the database.
 	Open string `json:"open"`
 	// Options are the functions of the driver that return an Option.
@@ -82,7 +86,8 @@ type Source struct {
 type Option struct {
 	Name      string `json:"name"`
 	Signature string `json:"signature"`
-	// Doc is the first sentence of its comment.
+	// Doc is its comment, with the numbers of decisions and the notes about
+	// evidence left out.
 	Doc string `json:"doc"`
 }
 
@@ -145,10 +150,10 @@ func generateDrivers(mod module) (*Data, error) {
 
 // listedDriver is a row of the table of drivers in README.md.
 type listedDriver struct {
-	Name, Database, First string
+	Name, Database, First, DefaultPort string
 }
 
-var driverRow = regexp.MustCompile("^\\| \\[`([a-z0-9]+)`\\]\\([^)]*\\) \\| ([^|]+) \\| \\[`(v[0-9.]+)`\\]")
+var driverRow = regexp.MustCompile("^\\| \\[`([a-z0-9]+)`\\]\\([^)]*\\) \\| ([^|]+) \\| \\[`(v[0-9.]+)`\\]\\([^)]*\\) \\|(?: ([^|]+) \\|)?$")
 
 // parseDriverTable returns the rows of the table of drivers in README.md, in
 // order.
@@ -156,7 +161,7 @@ func parseDriverTable(readme string) ([]listedDriver, error) {
 	var out []listedDriver
 	for line := range strings.SplitSeq(readme, "\n") {
 		if m := driverRow.FindStringSubmatch(line); m != nil {
-			out = append(out, listedDriver{Name: m[1], Database: strings.TrimSpace(m[2]), First: m[3]})
+			out = append(out, listedDriver{Name: m[1], Database: strings.TrimSpace(m[2]), First: m[3], DefaultPort: strings.TrimSpace(m[4])})
 		}
 	}
 	if len(out) == 0 {
@@ -167,7 +172,7 @@ func parseDriverTable(readme string) ([]listedDriver, error) {
 
 // readDriver reads the package and the document of one driver.
 func readDriver(mod module, l listedDriver) (Driver, error) {
-	d := Driver{Name: l.Name, Database: l.Database, First: l.First}
+	d := Driver{Name: l.Name, Database: l.Database, First: l.First, DefaultPort: l.DefaultPort}
 	fset := token.NewFileSet()
 	dir := filepath.Join(mod.Dir, l.Name)
 	entries, err := os.ReadDir(dir)
@@ -203,7 +208,7 @@ func readDriver(mod module, l listedDriver) (Driver, error) {
 			if err != nil {
 				return d, err
 			}
-			d.Options = append(d.Options, Option{Name: f.Name, Signature: sig, Doc: firstSentence(f.Doc)})
+			d.Options = append(d.Options, Option{Name: f.Name, Signature: sig, Doc: optionDoc(f.Doc)})
 		}
 	}
 	text, err := os.ReadFile(filepath.Join(mod.Dir, "docs", strings.ToUpper(l.Name)+".md"))
@@ -224,6 +229,7 @@ func readDriver(mod module, l listedDriver) (Driver, error) {
 
 var (
 	decisionRef = regexp.MustCompile(`\s*\(D\d+(?:(?:,| and| to)\s+D\d+)*\)`)
+	evidence    = regexp.MustCompile(`\s*\((?:(?:not )?measured|recorded|D\d+|docs/)\b[^)]*\)`)
 	spaces      = regexp.MustCompile(`\s+`)
 	dsnForm     = regexp.MustCompile(`(?s)takes a DSN of the form (.+?)(?:\s+\(D\d+\)|\.(?:\s|$))`)
 	portInForm  = regexp.MustCompile(`@[^/?:]*:(\d+)`)
@@ -263,14 +269,11 @@ func portOf(dsn string) int {
 	return 0
 }
 
-// firstSentence returns the first sentence of a comment, with the numbers of
-// decisions left out.
-func firstSentence(text string) string {
-	text = cleanText(text)
-	if i := strings.Index(text, ". "); i >= 0 {
-		return text[:i+1]
-	}
-	return text
+// optionDoc returns the comment of an option as one line. It leaves out the
+// numbers of decisions, and the notes that say how a fact was measured or where
+// it was recorded, which mean nothing to a reader of a page.
+func optionDoc(text string) string {
+	return evidence.ReplaceAllString(cleanText(text), "")
 }
 
 // signature returns the declaration of a function with no body.

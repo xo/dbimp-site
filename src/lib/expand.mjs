@@ -116,6 +116,18 @@ function cell(text) {
   return String(text).replaceAll("|", "\\|").replaceAll("\n", " ");
 }
 
+/** prose returns text for a cell, with no "<" outside code that starts a tag. */
+function prose(text) {
+  return cell(text).replace(/(`[^`]*`)|</g, (_, span) => span ?? "\\<");
+}
+
+/** portText says which port a DSN with no port has. */
+export function portText(d) {
+  if (d.defaultPort?.startsWith("None. ")) return d.defaultPort.slice(6) + ".";
+  if (d.defaultPort) return `If the DSN names no port, the driver uses ${d.defaultPort}.`;
+  return d.port ? `The form names the port ${d.port}.` : "";
+}
+
 /** code returns text as inline code that a table cell can hold. */
 function code(text) {
   const t = cell(text);
@@ -170,7 +182,7 @@ function startMarkdown(d, where) {
     fence("text", d.dsn),
     ""
   );
-  if (d.port) out.push(`The form names the port ${d.port}.`, "");
+  if (portText(d)) out.push(portText(d), "");
   if (!d.sister) {
     out.push(
       "The driver refuses a key of the query that it does not know, and a key that appears twice. Read [the DSN](/concepts/dsn/) for the rules that every driver follows.",
@@ -268,7 +280,7 @@ function referenceMarkdown(d) {
       "",
       table(
         ["Option", "What it does"],
-        d.options.map((o) => [code(o.signature), cell(o.doc)])
+        d.options.map((o) => [code(o.signature), prose(o.doc)])
       ),
       ""
     );

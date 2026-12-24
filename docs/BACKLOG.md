@@ -27,13 +27,11 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
   of dbrun do not agree, so no page states one. Ask the dbimp maintainers to
   add it to each `docs/<PRODUCT>.md`.
   Requested on 2026-12-14.
-- W4. The meaning of some options (`WithLevel` and `WithFreshness` of rqlite,
-  `WithEngine` of pinot, `WithSource` of trino, `WithAutoLimit` of drill) is
-  not in the package comments. The option tables show only the signatures.
-  Requested on 2026-12-14.
-- W5. The ports of the hosted drivers and of influxdb, libsql, dynamodb and the
-  sisters are empty in `drivers.json`, because the README rows have none.
-  Requested on 2026-12-14.
+- W5. The default port of each driver. The README of dbimp has the column
+  "Default port" since 2026-12-25, and `cmd/gen` reads it. The release that the
+  site documents, v0.28.0, does not have the column. So the pages show the ports
+  after the site moves to the next release of dbimp. The sister drivers have no
+  such column.
 - W6. Record `showcase/oracle`. Only this one is open. The program ran for real
   and has output in `expected.txt`. The recording needs the release
   `oracle-26ai`, a large container. On 2026-12-14 a stopped container of that
@@ -75,6 +73,9 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 
 ## Done
 
+- W4. Done 2026-12-25. The option tables show the whole comment of each option,
+  and not only its first sentence. So a page says when a driver refuses an
+  option. The notes about evidence, such as "(measured)", are left out.
 - W22. Done 2026-12-25. The site follows dbimp v0.28.0, oracle v0.4.6 and odbc
   v0.4.3. The pages of cosmos, elasticsearch, opensearch and solr say how each
   driver writes. The descriptions say "driver" and not "Go driver". The programs
