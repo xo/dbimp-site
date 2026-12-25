@@ -1,6 +1,13 @@
 {
     "releases": [
         {
+            "tag": "v0.29.0",
+            "name": "v0.29.0",
+            "date": "2026-12-25",
+            "body": "This release adds a catalog statement to the Cosmos DB driver and fixes its writes for a container whose partition key is `/id`.\n\n## New\n\n- The Cosmos DB driver answers `SELECT * FROM \"$document_key_paths\" WHERE database = 'db'`. It gives the paths that identify a document: `/id` first, and then each path of the partition key, one row for each. Add `AND container = 'c'` to read one container. The columns are `database`, `container`, `path`, `document_id`, `partition_key_position` and `partition_key_kind`. See D244.\n\n## Fixed\n\n- In the Cosmos DB driver, `UPDATE` and `DELETE` failed with \"the statement has no value for id\" if the partition key of the container was `/id`. The driver now takes the key from the id in the `WHERE`. A caller that names the key with `WithPartitionKey` can keep it.\n\n## Changed\n\n- The table of drivers in the README has the default port of each driver.\n- The comments of `rqlite.WithLevel`, `rqlite.WithFreshness`, `pinot.WithEngine` and `trino.WithSource` name the values, the meaning and the default.\n- D243 is decided. The writes of Elasticsearch, OpenSearch and Solr did not change.\n- A push of a version tag now publishes the release on GitHub.\n\nNo consumer must change its code.",
+            "url": "https://github.com/xo/dbimp/releases/tag/v0.29.0"
+        },
+        {
             "tag": "v0.28.0",
             "name": "v0.28.0",
             "date": "2026-12-18",

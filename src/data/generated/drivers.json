@@ -1,6 +1,6 @@
 {
     "module": "github.com/xo/dbimp",
-    "version": "v0.28.0",
+    "version": "v0.29.0",
     "license": "MIT",
     "drivers": [
         {
@@ -10,6 +10,7 @@
             "summary": "Package couchbase is a database/sql driver for the query service of Couchbase Server, which runs SQL++ (N1QL) over HTTP. It registers the one name \"couchbase\", and takes a DSN of the form couchbase://user:pass@host:8093/?key=value.",
             "dsn": "couchbase://user:pass@host:8093/?key=value",
             "port": 8093,
+            "defaultPort": "8093, or 18093 with TLS",
             "open": "db, err := sql.Open(\"couchbase\", \"couchbase://user:pass@localhost:8093/\")",
             "options": [
                 {
@@ -55,7 +56,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "missing",
@@ -222,6 +223,7 @@
             "summary": "Package surrealdb is a database/sql driver for SurrealDB, which runs SurrealQL over HTTP. It registers the one name \"surrealdb\", and takes a DSN of the form surrealdb://user:pass@host:8000/namespace/database?key=value.",
             "dsn": "surrealdb://user:pass@host:8000/namespace/database?key=value",
             "port": 8000,
+            "defaultPort": "8000",
             "open": "db, err := sql.Open(\"surrealdb\", \"surrealdb://root:root@localhost:8000/test/test\")",
             "options": [
                 {
@@ -252,7 +254,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "none",
@@ -499,6 +501,7 @@
             "summary": "Package neo4j is a database/sql driver for Neo4j, which runs Cypher over the Query API of HTTP. It registers the one name \"neo4j\", and takes a DSN of the form neo4j://user:pass@host:7474/database?key=value.",
             "dsn": "neo4j://user:pass@host:7474/database?key=value",
             "port": 7474,
+            "defaultPort": "7474, or 7473 with TLS",
             "open": "db, err := sql.Open(\"neo4j\", \"neo4j://neo4j:pass@localhost:7474/neo4j\")",
             "options": [
                 {
@@ -529,7 +532,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "null",
@@ -799,6 +802,7 @@
             "first": "v0.4.0",
             "summary": "Package influxdb is a database/sql driver for InfluxDB 1, InfluxDB 2, and InfluxDB 3 and later. It registers the one name \"influxdb\", and takes a DSN of the form influxdb://user:pass@host:port/database?key=value.",
             "dsn": "influxdb://user:pass@host:port/database?key=value",
+            "defaultPort": "8181, or 8086 with `version=1` or `version=2`",
             "open": "db, err := sql.Open(\"influxdb\", \"influxdb://_admin:apiv3_token@localhost:8181/mydb\")",
             "options": [
                 {
@@ -839,7 +843,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "null",
@@ -1006,6 +1010,7 @@
             "summary": "Package arangodb is a database/sql driver for ArangoDB, which runs AQL over the cursor API of HTTP. It registers the one name \"arangodb\", and takes a DSN of the form arangodb://user:pass@host:8529/database?key=value.",
             "dsn": "arangodb://user:pass@host:8529/database?key=value",
             "port": 8529,
+            "defaultPort": "8529",
             "open": "db, err := sql.Open(\"arangodb\", \"arangodb://root:pass@localhost:8529/mydb\")",
             "options": [
                 {
@@ -1041,7 +1046,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "null",
@@ -1200,6 +1205,7 @@
             "summary": "Package databend is a database/sql driver for Databend, which runs SQL over the query API of HTTP. It registers the one name \"databend\", and takes a DSN of the form databend://user:pass@host:8000/database?key=value.",
             "dsn": "databend://user:pass@host:8000/database?key=value",
             "port": 8000,
+            "defaultPort": "8000",
             "open": "db, err := sql.Open(\"databend\", \"databend://root:pass@localhost:8000/default\")",
             "options": [
                 {
@@ -1235,7 +1241,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "boolean",
@@ -1546,6 +1552,7 @@
             "summary": "Package pinot is a database/sql driver for Apache Pinot, which runs SQL on a Broker over HTTP. It registers the one name \"pinot\", and takes a DSN of the form pinot://user:pass@host:8099?key=value.",
             "dsn": "pinot://user:pass@host:8099?key=value",
             "port": 8099,
+            "defaultPort": "8099",
             "open": "db, err := sql.Open(\"pinot\", \"pinot://admin:pass@localhost:8099\")",
             "options": [
                 {
@@ -1561,7 +1568,7 @@
                 {
                     "name": "WithEngine",
                     "signature": "WithEngine(name string) Option",
-                    "doc": "WithEngine sets the engine that runs the query, EngineMulti or EngineSingle, as the key engine of the DSN does."
+                    "doc": "WithEngine sets the engine that runs the query, EngineMulti, which returns every row, or EngineSingle, which returns 10 rows of a query that has no LIMIT, as the key engine of the DSN does. The default is EngineMulti."
                 },
                 {
                     "name": "WithParameter",
@@ -1581,7 +1588,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "INT",
@@ -1828,6 +1835,7 @@
             "summary": "Package rqlite is a database/sql driver for rqlite, which runs SQLite on each node of a cluster, and takes SQL over HTTP. It registers the one name \"rqlite\", and takes a DSN of the form rqlite://user:pass@host:4001?key=value.",
             "dsn": "rqlite://user:pass@host:4001?key=value",
             "port": 4001,
+            "defaultPort": "4001",
             "open": "db, err := sql.Open(\"rqlite\", \"rqlite://admin:pass@localhost:4001\")",
             "options": [
                 {
@@ -1838,12 +1846,12 @@
                 {
                     "name": "WithFreshness",
                     "signature": "WithFreshness(d time.Duration) Option",
-                    "doc": "WithFreshness sets how old the data of a read with LevelNone can be, as the key freshness of the DSN does."
+                    "doc": "WithFreshness sets how old the data of a node can be when it answers a read with LevelNone, as the key freshness of the DSN does. Zero sets no bound."
                 },
                 {
                     "name": "WithLevel",
                     "signature": "WithLevel(level string) Option",
-                    "doc": "WithLevel sets the read consistency of a query, as the key level of the DSN does."
+                    "doc": "WithLevel sets the read consistency of a query to LevelNone, LevelWeak, LevelLinearizable, LevelStrong or LevelAuto, as the key level of the DSN does. With no level, the server reads at LevelWeak."
                 },
                 {
                     "name": "WithParameter",
@@ -1863,7 +1871,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "INTEGER",
@@ -2037,6 +2045,7 @@
             "first": "v0.9.0",
             "summary": "Package libsql is a database/sql driver for libSQL, the fork of SQLite by Turso, which its server sqld and Turso Cloud serve over the Hrana protocol on HTTP. It registers the one name \"libsql\", and takes a DSN of the form libsql://user:token@host:port?key=value. dburl names turso as an alias.",
             "dsn": "libsql://user:token@host:port?key=value",
+            "defaultPort": "443. A DSN with `tls=false` must name a port",
             "open": "db, err := sql.Open(\"libsql\", \"libsql://:token@mydb-myorg.turso.io\")",
             "options": [
                 {
@@ -2067,7 +2076,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "INTEGER",
@@ -2250,6 +2259,7 @@
             "summary": "Package avatica is a database/sql driver for Apache Calcite Avatica, which carries the calls of JDBC over HTTP to a server that runs them on a database behind it. It serves the standalone server of Avatica and the Apache Phoenix Query Server, over JSON. It registers the one name \"avatica\", and takes a DSN of the form avatica://user:pass@host:8765.",
             "dsn": "avatica://user:pass@host:8765",
             "port": 8765,
+            "defaultPort": "8765",
             "open": "db, err := sql.Open(\"avatica\", \"avatica://SA@localhost:8765\")",
             "options": [
                 {
@@ -2280,7 +2290,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "TINYINT",
@@ -2543,6 +2553,7 @@
             "summary": "Package druid is a database/sql driver for Apache Druid, which runs SQL on its Router or its Broker over HTTP. It registers the one name \"druid\", and takes a DSN of the form druid://user:pass@host:8888?key=value.",
             "dsn": "druid://user:pass@host:8888?key=value",
             "port": 8888,
+            "defaultPort": "8888",
             "open": "db, err := sql.Open(\"druid\", \"druid://admin:pass@localhost:8888\")",
             "options": [
                 {
@@ -2573,7 +2584,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "BIGINT",
@@ -2796,6 +2807,7 @@
             "summary": "Package trino is a database/sql driver for Trino and Presto, which run SQL over data that other systems hold, and take a statement over HTTP. It registers the one name \"trino\", and takes a DSN of the form trino://user@host:8080/catalog/schema?key=value.",
             "dsn": "trino://user@host:8080/catalog/schema?key=value",
             "port": 8080,
+            "defaultPort": "8080, or 8443 with TLS",
             "open": "db, err := sql.Open(\"trino\", \"trino://user@localhost:8080/memory/default\")",
             "options": [
                 {
@@ -2821,7 +2833,7 @@
                 {
                     "name": "WithSource",
                     "signature": "WithSource(name string) Option",
-                    "doc": "WithSource sets the source of one statement, as the key source of the DSN does."
+                    "doc": "WithSource sets the source of one statement, a name for the program that sends it, which the server shows in its list of queries, as the key source of the DSN does. The default is \"dbimp\"."
                 },
                 {
                     "name": "WithTimeZone",
@@ -2836,7 +2848,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "BOOLEAN",
@@ -3211,6 +3223,7 @@
             "summary": "Package clickhouse is a database/sql driver for ClickHouse, which takes a statement over its HTTP interface. It registers the one name \"clickhouse\", and takes a DSN of the form clickhouse://user:password@host:8123/database.",
             "dsn": "clickhouse://user:password@host:8123/database",
             "port": 8123,
+            "defaultPort": "8123, or 8443 with TLS",
             "open": "db, err := sql.Open(\"clickhouse\", \"clickhouse://default:secret@localhost:8123/default\")",
             "options": [
                 {
@@ -3236,7 +3249,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "Nothing",
@@ -3723,6 +3736,7 @@
             "summary": "Package drill is a database/sql driver for Apache Drill, which runs SQL over its REST interface. It registers the one name \"drill\", and takes a DSN of the form drill://user:pass@host:8047?key=value.",
             "dsn": "drill://user:pass@host:8047?key=value",
             "port": 8047,
+            "defaultPort": "8047",
             "open": "db, err := sql.Open(\"drill\", \"drill://admin:pass@localhost:8047\")",
             "options": [
                 {
@@ -3758,7 +3772,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "INT",
@@ -3989,6 +4003,7 @@
             "summary": "Package solr is a database/sql driver for Apache Solr, which runs SQL on a collection over HTTP, as Parallel SQL. It registers the one name \"solr\", and takes a DSN of the form solr://user:pass@host:8983/collection.",
             "dsn": "solr://user:pass@host:8983/collection",
             "port": 8983,
+            "defaultPort": "8983",
             "open": "db, err := sql.Open(\"solr\", \"solr://admin:pass@localhost:8983/books\")",
             "options": [
                 {
@@ -4014,7 +4029,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "null",
@@ -4269,6 +4284,7 @@
             "summary": "Package elasticsearch is a database/sql driver for Elasticsearch, which runs SQL through POST /_sql over HTTP. It registers the one name \"elasticsearch\", and takes a DSN of the form elasticsearch://user:pass@host:9200?key=value.",
             "dsn": "elasticsearch://user:pass@host:9200?key=value",
             "port": 9200,
+            "defaultPort": "9200",
             "open": "db, err := sql.Open(\"elasticsearch\", \"elasticsearch://elastic:pass@localhost:9200\")",
             "options": [
                 {
@@ -4314,7 +4330,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "null",
@@ -4697,6 +4713,7 @@
             "summary": "Package opensearch is a database/sql driver for OpenSearch, which runs SQL through POST /_plugins/_sql over HTTP. It registers the one name \"opensearch\", and takes a DSN of the form opensearch://user:pass@host:9200?key=value.",
             "dsn": "opensearch://user:pass@host:9200?key=value",
             "port": 9200,
+            "defaultPort": "9200",
             "open": "db, err := sql.Open(\"opensearch\", \"opensearch://admin:pass@localhost:9200\")",
             "options": [
                 {
@@ -4727,7 +4744,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "undefined",
@@ -5005,6 +5022,7 @@
             "first": "v0.14.0",
             "summary": "Package dynamodb is a database/sql driver for Amazon DynamoDB. It registers the one name \"dynamodb\", and takes a DSN of the form dynamodb://key:secret@host:port?region=us-east-1.",
             "dsn": "dynamodb://key:secret@host:port?region=us-east-1",
+            "defaultPort": "443, or 80 with `tls=false`",
             "open": "db, err := sql.Open(\"dynamodb\", \"dynamodb://key:secret@localhost:8000?region=us-east-1&tls=false\")",
             "options": [
                 {
@@ -5030,7 +5048,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "NULL",
@@ -5212,6 +5230,7 @@
             "first": "v0.16.0",
             "summary": "Package snowflake is a database/sql driver for Snowflake, which runs SQL over its SQL REST API, /api/v2/statements, with HTTPS and JSON. It registers the one name \"snowflake\", and takes a DSN of the form snowflake://user:key@<org>-<account>.snowflakecomputing.com/database/schema.",
             "dsn": "snowflake://user:key@<org>-<account>.snowflakecomputing.com/database/schema",
+            "defaultPort": "443",
             "open": "db, err := sql.Open(\"snowflake\", \"snowflake://alice:\"+key+\"@org-acct.snowflakecomputing.com/db/public\")",
             "options": [
                 {
@@ -5257,7 +5276,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "FIXED INTEGER",
@@ -5495,6 +5514,7 @@
             "first": "v0.17.0",
             "summary": "Package databricks is a database/sql driver for Databricks, which runs SQL over its SQL Statement Execution API, /api/2.0/sql/statements, with HTTPS and JSON. It registers the one name \"databricks\", and takes a DSN of the form databricks://token:<personal access token>@<workspace host>/<warehouse id>.",
             "dsn": "databricks://token:<personal access token>@<workspace host>/<warehouse id>",
+            "defaultPort": "443",
             "open": "db, err := sql.Open(\"databricks\", \"databricks://token:\"+pat+\"@dbc-1234.cloud.databricks.com/1111222233334444?catalog=main&schema=default\")",
             "options": [
                 {
@@ -5530,7 +5550,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "TINYINT",
@@ -5808,6 +5828,7 @@
             "first": "v0.17.0",
             "summary": "Package bigquery is a database/sql driver for Google BigQuery, which runs GoogleSQL over its REST API, POST /bigquery/v2/projects/{project}/queries, with HTTPS and JSON. It registers the one name \"bigquery\", and takes a DSN of the form bigquery://project/dataset?credential_file=/path/key.json.",
             "dsn": "bigquery://project/dataset?credential_file=/path/key.json",
+            "defaultPort": "None. The DSN takes no port",
             "open": "db, err := sql.Open(\"bigquery\", \"bigquery://my-project/my_dataset?credential_file=/path/key.json\")",
             "options": [
                 {
@@ -5843,7 +5864,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "INTEGER",
@@ -6081,6 +6102,7 @@
             "first": "v0.17.0",
             "summary": "Package athena is a database/sql driver for Amazon Athena, which runs SQL over its JSON API with HTTPS. It registers the one name \"athena\", and takes a DSN of the form athena://key:secret@athena.us-east-1.amazonaws.com/database?workgroup=name.",
             "dsn": "athena://key:secret@athena.us-east-1.amazonaws.com/database?workgroup=name",
+            "defaultPort": "443",
             "open": "db, err := sql.Open(\"athena\", \"athena://key:secret@athena.us-east-1.amazonaws.com/mydb?workgroup=main\")",
             "options": [
                 {
@@ -6121,7 +6143,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "TINYINT",
@@ -6439,6 +6461,7 @@
             "first": "v0.17.0",
             "summary": "Package cosmos is a database/sql driver for Azure Cosmos DB with the API for NoSQL. It registers the one name \"cosmos\", and takes a DSN of the form cosmos://x:key@host:port/database/container.",
             "dsn": "cosmos://x:key@host:port/database/container",
+            "defaultPort": "443, or 80 with `tls=false`",
             "open": "db, err := sql.Open(\"cosmos\", \"cosmos://x:\"+key+\"@account.documents.azure.com/mydb/mycontainer\")",
             "options": [
                 {
@@ -6479,7 +6502,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "string",
@@ -6637,6 +6660,7 @@
             "first": "v0.17.0",
             "summary": "Package spanner is a database/sql driver for Google Cloud Spanner, which runs GoogleSQL over its REST API, https://spanner.googleapis.com/v1, with HTTPS and JSON, and never over gRPC. It registers the one name \"spanner\", and takes a DSN of the form spanner://host:port/project/instance/database?credential_file=/path/key.json.",
             "dsn": "spanner://host:port/project/instance/database?credential_file=/path/key.json",
+            "defaultPort": "443, or 9020 with `tls=false`",
             "open": "db, err := sql.Open(\"spanner\", \"spanner:///my-project/my-instance/my-db?credential_file=/path/key.json\")",
             "options": [
                 {
@@ -6667,7 +6691,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "BOOL",
@@ -6873,6 +6897,7 @@
             "first": "v0.20.0",
             "summary": "Package exasol is a database/sql driver for Exasol, which takes its requests as JSON messages of a WebSocket. It registers the one name \"exasol\", and takes a DSN of the form exasol://user:password@host:port/schema?key=value.",
             "dsn": "exasol://user:password@host:port/schema?key=value",
+            "defaultPort": "8563",
             "open": "db, err := sql.Open(\"exasol\", \"exasol://sys:exasol@localhost:8563?validateservercertificate=false\")",
             "options": [
                 {
@@ -6903,7 +6928,7 @@
             ],
             "transactions": true,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "BOOLEAN",
@@ -7109,6 +7134,7 @@
             "first": "v0.21.0",
             "summary": "Package maxcompute is a database/sql driver for Alibaba Cloud MaxCompute, which runs SQL over its REST API with HTTPS and XML. It registers the one name \"maxcompute\", and takes a DSN of the form maxcompute://<access key id>:<access key secret>@service.<region>.maxcompute.aliyun.com/<project>.",
             "dsn": "maxcompute://<access key id>:<access key secret>@service.<region>.maxcompute.aliyun.com/<project>",
+            "defaultPort": "443",
             "open": "db, err := sql.Open(\"maxcompute\", \"maxcompute://\"+id+\":\"+secret+\"@service.ap-southeast-5.maxcompute.aliyun.com/myproject\")",
             "options": [
                 {
@@ -7139,7 +7165,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "TINYINT",
@@ -7417,6 +7443,7 @@
             "first": "v0.21.0",
             "summary": "Package tablestore is a database/sql driver for Alibaba Cloud Tablestore, which runs SQL over its HTTPS API. It registers the one name \"tablestore\", and takes a DSN of the form tablestore://key:secret@instance.region.ots.aliyuncs.com/instance.",
             "dsn": "tablestore://key:secret@instance.region.ots.aliyuncs.com/instance",
+            "defaultPort": "443, or 80 with `tls=false`",
             "open": "db, err := sql.Open(\"tablestore\", \"tablestore://key:secret@myinstance.ap-southeast-5.ots.aliyuncs.com/myinstance\")",
             "options": [
                 {
@@ -7442,7 +7469,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "BIGINT",
@@ -7617,6 +7644,7 @@
             "summary": "Package hive is a database/sql driver for Apache Hive and Apache Impala. Both serve the Thrift service TCLIService of HiveServer2, and this driver speaks it over HTTP, in the binary protocol of Thrift that the root package writes. It registers the one name \"hive\", with Impala as a flavor of it, and takes a DSN of the form hive://user:pass@host:10001/database?httpPath=cliservice.",
             "dsn": "hive://user:pass@host:10001/database?httpPath=cliservice",
             "port": 10001,
+            "defaultPort": "10001",
             "open": "db, err := sql.Open(\"hive\", \"hive://hive:secret@localhost:10001\")",
             "options": [
                 {
@@ -7647,7 +7675,7 @@
             ],
             "transactions": false,
             "module": "github.com/xo/dbimp",
-            "moduleVersion": "v0.28.0",
+            "moduleVersion": "v0.29.0",
             "types": [
                 {
                     "wire": "BOOLEAN",

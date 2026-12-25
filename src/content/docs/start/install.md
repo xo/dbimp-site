@@ -7,7 +7,7 @@ sidebar:
 
 dbimp is one Go module, `github.com/xo/dbimp`. Each driver is a package of that module. The package name is the name of the database, such as `clickhouse` or `rqlite`.
 
-The release that this site documents is v0.28.0. Go 1.27 or later builds it. No driver needs cgo or a C library.
+The release that this site documents is v0.29.0. Go 1.27 or later builds it. No driver needs cgo or a C library.
 
 To add one driver to your module, name its package:
 

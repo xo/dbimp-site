@@ -27,11 +27,6 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
   of dbrun do not agree, so no page states one. Ask the dbimp maintainers to
   add it to each `docs/<PRODUCT>.md`.
   Requested on 2026-12-14.
-- W5. The default port of each driver. The README of dbimp has the column
-  "Default port" since 2026-12-25, and `cmd/gen` reads it. The release that the
-  site documents, v0.28.0, does not have the column. So the pages show the ports
-  after the site moves to the next release of dbimp. The sister drivers have no
-  such column.
 - W6. Record `showcase/oracle`. Only this one is open. The program ran for real
   and has output in `expected.txt`. The recording needs the release
   `oracle-26ai`, a large container. On 2026-12-14 a stopped container of that
@@ -59,8 +54,8 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 - W14. Record a showcase of duckdbwasm. Add a page `/showcase/duckdb/` with a
   program in `tutorials/showcase/duckdb`, a recording, a link from the showcase
   index and a link from the page of the duckdbwasm driver, like the SQLite one.
-- W18. Record every script again for dbimp v0.28.0. `recordings/dbimp-version`
-  holds `v0.26.2`, and `src/data/generated/dbimp-version` holds `v0.28.0`, so
+- W18. Record every script again for dbimp v0.29.0. `recordings/dbimp-version`
+  holds `v0.26.2`, and `src/data/generated/dbimp-version` holds `v0.29.0`, so
   `cmd/record` stops until the file is changed. Start the servers that the
   scripts need, write the new version to `recordings/dbimp-version`, and run
   `bash scripts/record.sh -all`. The recordings of `cassandra` and `odbc` ran
@@ -73,6 +68,12 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 
 ## Done
 
+- W23. Done 2026-12-25. The site follows dbimp v0.29.0. The page of cosmos says
+  that the id is enough for a partition key on `/id`, and it names the catalog
+  statements. The programs that need a server did not run again. See W18.
+- W5. Done 2026-12-25. The page of each driver of dbimp says which port the
+  driver uses if the DSN names none. `cmd/gen` reads it from the README of
+  dbimp. The sister drivers have no such column.
 - W4. Done 2026-12-25. The option tables show the whole comment of each option,
   and not only its first sentence. So a page says when a driver refuses an
   option. The notes about evidence, such as "(measured)", are left out.
