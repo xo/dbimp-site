@@ -1,7 +1,14 @@
 // Tests of src/lib/expand.mjs. Run with: node --test "src/lib/*.test.mjs"
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { driverMarkdown, driversMarkdown, expand, importPath, portText } from "./expand.mjs";
+import {
+  driverMarkdown,
+  driversMarkdown,
+  expand,
+  importPath,
+  oldestText,
+  portText,
+} from "./expand.mjs";
 
 test("a dbimp driver and a sister driver have their own import paths", () => {
   assert.equal(
@@ -44,6 +51,12 @@ test("the port comes from the table of the README, and then from the form", () =
   assert.equal(portText({ defaultPort: "None. The DSN takes no port" }), "The DSN takes no port.");
   assert.equal(portText({ port: 8123 }), "The form names the port 8123.");
   assert.equal(portText({}), "");
+});
+
+test("a driver names the oldest release tested, and a hosted service has none", () => {
+  assert.equal(oldestText({ oldestTested: "X 1.2." }), "Oldest release tested: X 1.2.");
+  assert.equal(oldestText({ oldestTested: "none. The service is hosted." }), "");
+  assert.equal(oldestText({}), "");
 });
 
 test("an option says when the driver refuses it, and a name in angle brackets stays", () => {

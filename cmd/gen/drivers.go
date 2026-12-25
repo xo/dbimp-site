@@ -50,6 +50,10 @@ type Driver struct {
 	// that names none, such as "8123, or 8443 with TLS". It is empty when the
 	// table has no such column.
 	DefaultPort string `json:"defaultPort,omitempty"`
+	// OldestTested is the oldest release of each server on which the driver
+	// was tested, from the line "Oldest release tested: " of its document. It
+	// is empty for a release of dbimp whose document has no such line.
+	OldestTested string `json:"oldestTested,omitempty"`
 	// Open is the line of the package comment that opens the database.
 	Open string `json:"open"`
 	// Options are the functions of the driver that return an Option.
@@ -170,6 +174,17 @@ func parseDriverTable(readme string) ([]listedDriver, error) {
 	return out, nil
 }
 
+var oldestLine = regexp.MustCompile(`(?m)^Oldest release tested: (.+)$`)
+
+// oldestTested returns what the document of a driver says after "Oldest
+// release tested: ", or an empty string if it has no such line.
+func oldestTested(text string) string {
+	if m := oldestLine.FindStringSubmatch(text); m != nil {
+		return strings.TrimSpace(m[1])
+	}
+	return ""
+}
+
 // readDriver reads the package and the document of one driver.
 func readDriver(mod module, l listedDriver) (Driver, error) {
 	d := Driver{Name: l.Name, Database: l.Database, First: l.First, DefaultPort: l.DefaultPort}
@@ -221,6 +236,7 @@ func readDriver(mod module, l listedDriver) (Driver, error) {
 	if d.Interfaces, err = parseInterfaces(string(text)); err != nil {
 		return d, err
 	}
+	d.OldestTested = oldestTested(string(text))
 	d.Transactions = transactions(d.Interfaces)
 	d.Module = mod.Path
 	d.ModuleVersion = mod.Version

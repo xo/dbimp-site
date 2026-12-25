@@ -23,10 +23,10 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 
   Requested on 2026-12-14.
 
-- W3. The minimum release of each server. The documents of dbimp and the list
-  of dbrun do not agree, so no page states one. Ask the dbimp maintainers to
-  add it to each `docs/<PRODUCT>.md`.
-  Requested on 2026-12-14.
+- W3. The oldest release tested of each server. The documents of dbimp have the
+  line "Oldest release tested: " since 2026-12-25, and `cmd/gen` reads it. The
+  release that the site documents, v0.29.0, does not have the line. So the pages
+  show it after the site moves to the next release of dbimp.
 - W6. Record `showcase/oracle`. Only this one is open. The program ran for real
   and has output in `expected.txt`. The recording needs the release
   `oracle-26ai`, a large container. On 2026-12-14 a stopped container of that

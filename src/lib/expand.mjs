@@ -121,6 +121,12 @@ function prose(text) {
   return cell(text).replace(/(`[^`]*`)|</g, (_, span) => span ?? "\\<");
 }
 
+/** oldestText names the oldest release of the server that the driver was tested on. */
+export function oldestText(d) {
+  if (!d.oldestTested || d.oldestTested.startsWith("none.")) return "";
+  return `Oldest release tested: ${d.oldestTested}`;
+}
+
 /** portText says which port a DSN with no port has. */
 export function portText(d) {
   if (d.defaultPort?.startsWith("None. ")) return d.defaultPort.slice(6) + ".";
@@ -183,6 +189,7 @@ function startMarkdown(d, where) {
     ""
   );
   if (portText(d)) out.push(portText(d), "");
+  if (oldestText(d)) out.push(oldestText(d), "");
   if (!d.sister) {
     out.push(
       "The driver refuses a key of the query that it does not know, and a key that appears twice. Read [the DSN](/concepts/dsn/) for the rules that every driver follows.",

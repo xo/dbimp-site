@@ -28,5 +28,3 @@ These are open. Do not decide them. Ask a maintainer.
 3. Does `usql` want a link to this site in its drivers page?
 4. Should the pages for Oracle, Cassandra and ODBC get a recording? It needs a
    large container or an ODBC driver manager on the machine that records.
-5. Should the site name a minimum server release for each driver? The documents
-   of dbimp and the list of dbrun do not agree on one.

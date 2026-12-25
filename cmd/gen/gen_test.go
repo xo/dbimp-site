@@ -70,6 +70,18 @@ func TestParseDriverTable(t *testing.T) {
 	}
 }
 
+func TestOldestTested(t *testing.T) {
+	t.Parallel()
+	for in, want := range map[string]string{
+		"# X\n\nOldest release tested: X 1.2. The hosted service names no release.\n\nText.\n": "X 1.2. The hosted service names no release.",
+		"# X\n\nText that says Oldest release tested: X 1.2.\n":                                "",
+	} {
+		if got := oldestTested(in); got != want {
+			t.Errorf("oldestTested(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
 func TestTransactions(t *testing.T) {
 	t.Parallel()
 	if transactions(nil) != nil {
