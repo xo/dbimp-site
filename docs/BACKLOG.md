@@ -45,7 +45,6 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
   awesome-go, announce on r/golang and Golang Weekly, and measure with Search
   Console, Bing and the server logs. The GitHub homepage of `xo/dbimp` is
   `https://dbimp.xoxo.sh`, and the README of `dbimp` links the site.
-- W11. A logo for dbimp (D12), and then an `og.png` from it.
 - W12. Hosting, DNS, headers and the sign-in service for `/admin/` (D10).
 - W13. When dbrun started `oracle-26ai` for the tutorials, it replaced a stopped
   container that another session had made. That session may need to make it
@@ -54,13 +53,6 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 - W14. Record a showcase of duckdbwasm. Add a page `/showcase/duckdb/` with a
   program in `tutorials/showcase/duckdb`, a recording, a link from the showcase
   index and a link from the page of the duckdbwasm driver, like the SQLite one.
-- W18. Record every script again for dbimp v0.29.0. `recordings/dbimp-version`
-  holds `v0.26.2`, and `src/data/generated/dbimp-version` holds `v0.29.0`, so
-  `cmd/record` stops until the file is changed. Start the servers that the
-  scripts need, write the new version to `recordings/dbimp-version`, and run
-  `bash scripts/record.sh -all`. The recordings of `cassandra` and `odbc` ran
-  with v0.26.2 of dbimp. The programs of `tutorials/` that need a server printed
-  their `expected.txt` with v0.27.1.
 - W20. The generator does not read the TLS keys `tls_ca`, `tls_server_name` and
   `tls_skip_verify` (D238 of dbimp), so the four pages hold them as a bullet of
   text. Ask the dbimp maintainers to put them in the package comment or the
@@ -68,6 +60,12 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 
 ## Done
 
+- W18. Done 2026-12-25. Every script is recorded again with dbimp v0.29.0, on
+  clickhouse-26.11, rqlite-10.10.0, libsql-0.24.33, cassandra-5.0 and
+  postgres-17 (for odbc). Each recording shows the same text as before. The
+  programs of `tutorials/drivers/` that need a server printed their
+  `expected.txt` with v0.27.1, and they did not run again.
+- W11. Dropped 2026-12-25. dbimp gets no logo (D20).
 - W24. Done 2026-12-25. The site follows cassandra v0.3.1, oracle v0.4.8 and
   duckdbwasm v0.3.3. The programs of cassandra and oracle, which need a server,
   did not run again. See W18.

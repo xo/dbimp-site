@@ -92,8 +92,8 @@ add a row for it or delete it.
     `CLAUDE.md` and `CONTRIBUTING.md`. Every other document goes under `docs/`
     (D1).
 
-11. Do not draw a logo. The wordmark is the text "dbimp", and the logo is an
-    open question (D12). Do not name a maintainer in a page or a document.
+11. Do not draw a logo. The wordmark is the text "dbimp", and dbimp has no
+    logo (D20). Do not name a maintainer in a page or a document.
 
 12. Do not change `dbimp`, `dbmeta` or any sister repository from here. A fact
     that is missing there is a BACKLOG item.

@@ -21,13 +21,12 @@ program, "Try it with dbrun", options, types, features, and related drivers.
 
 These are open. Do not decide them. Ask a maintainer.
 
-1. Which logo does dbimp want? The site uses the text "dbimp" (D12).
-2. Which service signs editors in to GitHub for `/admin/`, and where does it
+1. Which service signs editors in to GitHub for `/admin/`, and where does it
    run?
-3. Which host serves the site, and who sets its headers? D10 says another
+2. Which host serves the site, and who sets its headers? D10 says another
    session does it.
-4. Does `usql` want a link to this site in its drivers page?
-5. Should the pages for Oracle, Cassandra and ODBC get a recording? It needs a
+3. Does `usql` want a link to this site in its drivers page?
+4. Should the pages for Oracle, Cassandra and ODBC get a recording? It needs a
    large container or an ODBC driver manager on the machine that records.
-6. Should the site name a minimum server release for each driver? The documents
+5. Should the site name a minimum server release for each driver? The documents
    of dbimp and the list of dbrun do not agree on one.
