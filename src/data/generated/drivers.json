@@ -7950,7 +7950,7 @@
         {
             "name": "oracle",
             "database": "Oracle Database",
-            "first": "v0.4.6",
+            "first": "v0.4.8",
             "summary": "Package oracle is a database/sql driver for Oracle Database, written in pure Go, that needs no Oracle client and no C compiler.",
             "dsn": "oracle://user:password@host:port/service/instance?key=value",
             "open": "db, err := sql.Open(\"oracle\", \"oracle://user:pass@host/service\")",
@@ -7999,7 +7999,7 @@
             "transactions": null,
             "sister": true,
             "module": "github.com/xo/oracle",
-            "moduleVersion": "v0.4.6",
+            "moduleVersion": "v0.4.8",
             "requirements": "Requires Go 1.27.1 or later.",
             "features": [
                 "Pure Go. It needs no C compiler and no Oracle client.",
@@ -8015,11 +8015,11 @@
             "sources": [
                 {
                     "label": "README.md",
-                    "url": "https://github.com/xo/oracle/blob/v0.4.6/README.md"
+                    "url": "https://github.com/xo/oracle/blob/v0.4.8/README.md"
                 },
                 {
                     "label": "docs/DESIGN.md",
-                    "url": "https://github.com/xo/oracle/blob/v0.4.6/docs/DESIGN.md"
+                    "url": "https://github.com/xo/oracle/blob/v0.4.8/docs/DESIGN.md"
                 }
             ],
             "types": [
@@ -8157,7 +8157,7 @@
         {
             "name": "cassandra",
             "database": "Apache Cassandra and ScyllaDB",
-            "first": "v0.3.0",
+            "first": "v0.3.1",
             "summary": "Package cassandra is a database/sql driver for Apache Cassandra. It wraps github.com/apache/cassandra-gocql-driver/v2 and registers itself as \"cassandra\".",
             "dsn": "cassandra://user:password@host1:9042/keyspace?consistency=localQuorum&host=host2:9042",
             "open": "db, err := sql.Open(\"cassandra\", \"cassandra://cassandra:cassandra@127.0.0.1:9042/app?consistency=localQuorum\")",
@@ -8211,15 +8211,15 @@
             "transactions": false,
             "sister": true,
             "module": "github.com/xo/cassandra",
-            "moduleVersion": "v0.3.0",
+            "moduleVersion": "v0.3.1",
             "sources": [
                 {
                     "label": "README.md",
-                    "url": "https://github.com/xo/cassandra/blob/v0.3.0/README.md"
+                    "url": "https://github.com/xo/cassandra/blob/v0.3.1/README.md"
                 },
                 {
                     "label": "docs/CASSANDRA.md",
-                    "url": "https://github.com/xo/cassandra/blob/v0.3.0/docs/CASSANDRA.md"
+                    "url": "https://github.com/xo/cassandra/blob/v0.3.1/docs/CASSANDRA.md"
                 }
             ],
             "types": [
@@ -9093,7 +9093,7 @@
         {
             "name": "duckdbwasm",
             "database": "DuckDB, in pure Go",
-            "first": "v0.3.2",
+            "first": "v0.3.3",
             "summary": "Package duckdbwasm is a database/sql driver for DuckDB that needs no cgo.",
             "dsn": "duckdbwasm:tutorial?default_order=desc&memory_limit=256MB",
             "open": "db, err := sql.Open(\"duckdbwasm\", \"\")",
@@ -9101,7 +9101,7 @@
             "transactions": true,
             "sister": true,
             "module": "github.com/xo/duckdbwasm",
-            "moduleVersion": "v0.3.2",
+            "moduleVersion": "v0.3.3",
             "requirements": "The only dependency is wazero, and a browser build does not link it. You need neither zig nor a C compiler. The built module is in the repository.",
             "features": [
                 "Transactions. DuckDB has one isolation level, snapshot. A read-only transaction refuses a statement that writes.",
@@ -9117,11 +9117,11 @@
             "sources": [
                 {
                     "label": "README.md",
-                    "url": "https://github.com/xo/duckdbwasm/blob/v0.3.2/README.md"
+                    "url": "https://github.com/xo/duckdbwasm/blob/v0.3.3/README.md"
                 },
                 {
                     "label": "docs/INTERFACES.md",
-                    "url": "https://github.com/xo/duckdbwasm/blob/v0.3.2/docs/INTERFACES.md"
+                    "url": "https://github.com/xo/duckdbwasm/blob/v0.3.3/docs/INTERFACES.md"
                 }
             ],
             "types": [

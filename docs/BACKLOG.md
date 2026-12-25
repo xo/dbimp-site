@@ -68,6 +68,9 @@ the decision numbers `D<n>`. Add an item at the end. Move a finished item to
 
 ## Done
 
+- W24. Done 2026-12-25. The site follows cassandra v0.3.1, oracle v0.4.8 and
+  duckdbwasm v0.3.3. The programs of cassandra and oracle, which need a server,
+  did not run again. See W18.
 - W23. Done 2026-12-25. The site follows dbimp v0.29.0. The page of cosmos says
   that the id is enough for a partition key on `/id`, and it names the catalog
   statements. The programs that need a server did not run again. See W18.

@@ -9,11 +9,11 @@ dbimp holds drivers for databases that take queries over HTTP. Five more drivers
 
 | Module | Database | Version on this site |
 | --- | --- | --- |
-| [github.com/xo/oracle](/sisters/oracle/) | Oracle Database | v0.4.6 |
-| [github.com/xo/cassandra](/sisters/cassandra/) | Apache Cassandra and ScyllaDB | v0.3.0 |
+| [github.com/xo/oracle](/sisters/oracle/) | Oracle Database | v0.4.8 |
+| [github.com/xo/cassandra](/sisters/cassandra/) | Apache Cassandra and ScyllaDB | v0.3.1 |
 | [github.com/xo/odbc](/sisters/odbc/) | Any database with an ODBC driver | v0.4.3 |
 | [github.com/xo/sqlite3wasm](/sisters/sqlite3wasm/) | SQLite | v0.2.1 |
-| [github.com/xo/duckdbwasm](/sisters/duckdbwasm/) | DuckDB | v0.3.2 |
+| [github.com/xo/duckdbwasm](/sisters/duckdbwasm/) | DuckDB | v0.3.3 |
 
 ## What they share
 
